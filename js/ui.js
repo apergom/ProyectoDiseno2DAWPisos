@@ -1,4 +1,57 @@
 // Funciones de dibujo: convierten los datos en HTML.
+// Incluyen además los tres estados visuales de cualquier lista que depende
+// del servidor: cargando, vacía y con error.
+
+// Etiqueta válida para un estado: dentro de una lista va <li>, fuera <p>.
+function etiquetaDeEstado(contenedor) {
+  return contenedor.tagName === 'UL' || contenedor.tagName === 'OL' ? 'li' : 'p';
+}
+
+// Pinta un estado (cargando, vacío o error) dentro de un listado o bloque.
+function pintarEstado(contenedor, clase, texto, rol) {
+  const elemento = document.createElement(etiquetaDeEstado(contenedor));
+  elemento.className = clase;
+  elemento.textContent = texto;
+  if (rol) {
+    elemento.setAttribute('role', rol);
+  }
+  contenedor.replaceChildren(elemento);
+  return elemento;
+}
+
+// «Cargando…» mientras la petición no ha contestado todavía.
+export function pintarCargando(contenedor, texto) {
+  pintarEstado(contenedor, 'vacia', texto || 'Cargando…', 'status');
+}
+
+// Lista vacía: la petición ha ido bien pero no hay nada que mostrar.
+export function pintarVacio(contenedor, texto) {
+  pintarEstado(contenedor, 'vacia', texto, 'status');
+}
+
+// Fallo de red o del servidor, con botón para volver a intentarlo.
+export function pintarError(contenedor, mensaje, alReintentar) {
+  const elemento = pintarEstado(contenedor, 'vacia vacia--error', mensaje, 'alert');
+
+  if (alReintentar) {
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'boton boton--secundario';
+    boton.textContent = 'Reintentar';
+    boton.addEventListener('click', alReintentar);
+    elemento.appendChild(boton);
+  }
+}
+
+// Mensaje para la persona a partir del error que lanza almacen.js.
+// Con código HTTP el fallo lo ha dado el servidor; sin él, fetch ni siquiera
+// ha recibido respuesta (la API está parada).
+export function mensajeDeError(error, accion) {
+  if (error && error.status) {
+    return 'No se ha podido ' + accion + ': el servidor ha respondido con el código ' + error.status + '.';
+  }
+  return 'No se ha podido ' + accion + ': no responde la API. Comprueba que sigue abierta la terminal con «npm run api».';
+}
 
 // Escapa el texto que escribe el usuario antes de meterlo en HTML.
 export function escapar(texto) {
@@ -98,10 +151,11 @@ export function pintarProgreso(tareas) {
   }
 }
 
-// Rellena los desplegables del buscador con las categorías y las personas.
-export function rellenarFiltros(categorias, tareas) {
+// Rellena el desplegable de categorías. Se puede volver a llamar sin que se
+// dupliquen las opciones, porque antes se vacía el desplegable.
+export function rellenarCategorias(categorias) {
   const selectCategoria = document.getElementById('filtro-categoria');
-  const selectPersona = document.getElementById('filtro-persona');
+  selectCategoria.innerHTML = '<option value="">Todas</option>';
 
   for (const categoria of categorias) {
     const opcion = document.createElement('option');
@@ -109,6 +163,12 @@ export function rellenarFiltros(categorias, tareas) {
     opcion.textContent = categoria.nombre;
     selectCategoria.appendChild(opcion);
   }
+}
+
+// Rellena el desplegable de personas a partir de las tareas cargadas.
+export function rellenarPersonas(tareas) {
+  const selectPersona = document.getElementById('filtro-persona');
+  selectPersona.innerHTML = '<option value="">Todas</option>';
 
   const personas = [];
   for (const tarea of tareas) {

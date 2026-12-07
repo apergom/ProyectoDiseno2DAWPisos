@@ -313,6 +313,37 @@ h2 {
   cursor: pointer;
 }
 
+/* Estados de una lista: cargando, vacía y error */
+
+.vacia--error {
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.vacia .boton {
+  margin-left: var(--space-2);
+}
+
+/* Ayuda cargada con fetch desde ayuda.txt */
+
+.ayuda {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.ayuda h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-heading-3);
+}
+
+.ayuda__contenido {
+  color: var(--color-on-surface-variant);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  white-space: pre-line;
+}
+
 /* Listado de tareas */
 
 .listado {

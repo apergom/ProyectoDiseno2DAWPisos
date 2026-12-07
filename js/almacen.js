@@ -1,116 +1,109 @@
 // Capa de datos del Planificador.
-// Único punto de acceso a localStorage: el resto de la app no toca el
-// almacenamiento del navegador directamente.
+// Único punto de acceso a la API: el resto de la app no hace fetch por su cuenta.
 //
-// Colecciones: categorias, tareas, usuarios, grupos, mensajes y sesion.
+// Colecciones (una ruta por clave de db.json): categorias, tareas, usuarios,
+// grupos y mensajes. Todo llega y se envía en JSON.
+//
+// Todas las funciones son async: devuelven una promesa y LANZAN el error si
+// el servidor falla (fetch no falla con un 404 ni con un 500, así que lo
+// comprobamos aquí). Esta capa no captura nada: quien llama decide qué mostrar
+// con await dentro de una función async y su try/catch.
 
-import { categorias as categoriasSemilla, tareas as tareasSemilla } from './datos.js';
+const URL_API = 'http://localhost:3000';
 
-const PREFIJO = 'planificador.v1.';
-const CLAVE_SEMILLA = PREFIJO + 'sembrado';
-
-// Datos iniciales: solo se copian la primera vez que se abre la app.
-const SEMILLAS = {
-  categorias: categoriasSemilla,
-  tareas: tareasSemilla
-};
-
-// Lee una colección completa. Devuelve [] si no existe o está corrupta.
-function leer(coleccion) {
-  try {
-    const texto = localStorage.getItem(PREFIJO + coleccion);
-    if (texto === null) {
-      return [];
-    }
-    const datos = JSON.parse(texto);
-    return Array.isArray(datos) ? datos : [];
-  } catch {
-    return [];
-  }
+// fetch no lanza error con respuestas HTTP fallidas: lo construimos nosotros
+// y le añadimos el código para que quien capture pueda distinguirlo.
+function errorDeRespuesta(respuesta, accion, coleccion) {
+  const error = new Error('Error ' + respuesta.status + ' al ' + accion + ' ' + coleccion);
+  error.status = respuesta.status;
+  return error;
 }
-
-// Guarda una colección completa.
-function escribir(coleccion, datos) {
-  try {
-    localStorage.setItem(PREFIJO + coleccion, JSON.stringify(datos));
-  } catch {
-    // Sin espacio o sin permiso: la app sigue funcionando en memoria.
-  }
-}
-
-// Copia los datos de ejemplo la primera vez; después manda lo guardado.
-function sembrar() {
-  try {
-    if (localStorage.getItem(CLAVE_SEMILLA) === '1') {
-      return;
-    }
-    for (const coleccion of Object.keys(SEMILLAS)) {
-      if (localStorage.getItem(PREFIJO + coleccion) === null) {
-        escribir(coleccion, SEMILLAS[coleccion]);
-      }
-    }
-    localStorage.setItem(CLAVE_SEMILLA, '1');
-  } catch {
-    // Si localStorage no está disponible, no hay nada que sembrar.
-  }
-}
-
-sembrar();
 
 // Devuelve todos los elementos de una colección.
-export function obtenerTodos(coleccion) {
-  return leer(coleccion);
-}
+// parametros es opcional: un URLSearchParams con filtros, búsqueda y orden
+// (por ejemplo ?q=platos&categoriaId=2&_sort=titulo&_order=asc).
+export async function obtenerTodos(coleccion, parametros) {
+  let url = URL_API + '/' + coleccion;
 
-// Devuelve un elemento por su id (o null si no existe).
-export function obtenerPorId(coleccion, id) {
-  const buscado = Number(id);
-  return leer(coleccion).find(function (dato) {
-    return Number(dato.id) === buscado;
-  }) || null;
-}
-
-// Crea un elemento con el siguiente id libre y lo devuelve.
-export function crear(coleccion, dato) {
-  const datos = leer(coleccion);
-  let maximo = 0;
-  for (const elemento of datos) {
-    if (Number(elemento.id) > maximo) {
-      maximo = Number(elemento.id);
+  if (parametros) {
+    const consulta = parametros.toString();
+    if (consulta !== '') {
+      url += '?' + consulta;
     }
   }
-  const nuevo = { ...dato, id: maximo + 1 };
-  datos.push(nuevo);
-  escribir(coleccion, datos);
-  return nuevo;
+
+  const respuesta = await fetch(url);
+  if (!respuesta.ok) {
+    throw errorDeRespuesta(respuesta, 'leer', coleccion);
+  }
+  return respuesta.json();
 }
 
-// Actualiza un elemento por id. Devuelve el elemento actualizado o null.
-export function actualizar(coleccion, id, dato) {
-  const datos = leer(coleccion);
-  const buscado = Number(id);
-  const indice = datos.findIndex(function (elemento) {
-    return Number(elemento.id) === buscado;
-  });
-  if (indice === -1) {
+// Devuelve un elemento por su id (o null si no existe: ese 404 es una
+// respuesta normal, no un fallo del servidor).
+export async function obtenerPorId(coleccion, id) {
+  const respuesta = await fetch(URL_API + '/' + coleccion + '/' + encodeURIComponent(id));
+
+  if (respuesta.status === 404) {
     return null;
   }
-  const actualizado = { ...datos[indice], ...dato, id: datos[indice].id };
-  datos[indice] = actualizado;
-  escribir(coleccion, datos);
-  return actualizado;
+  if (!respuesta.ok) {
+    throw errorDeRespuesta(respuesta, 'leer', coleccion);
+  }
+  return respuesta.json();
 }
 
-// Borra un elemento por id. Devuelve true si lo encontró.
-export function borrar(coleccion, id) {
-  const datos = leer(coleccion);
-  const buscado = Number(id);
-  const restantes = datos.filter(function (elemento) {
-    return Number(elemento.id) !== buscado;
+// Crea un elemento (POST). No se envía id: json-server lo genera.
+export async function crear(coleccion, dato) {
+  const respuesta = await fetch(URL_API + '/' + coleccion, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(dato),
   });
-  if (restantes.length === datos.length) {
-    return false;
+
+  if (!respuesta.ok) {
+    throw errorDeRespuesta(respuesta, 'crear en', coleccion);
   }
-  escribir(coleccion, restantes);
+  return respuesta.json();
+}
+
+// Cambia solo los campos que se envían (PATCH): el resto se queda como estaba.
+export async function actualizar(coleccion, id, datos) {
+  const respuesta = await fetch(URL_API + '/' + coleccion + '/' + encodeURIComponent(id), {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(datos),
+  });
+
+  if (!respuesta.ok) {
+    throw errorDeRespuesta(respuesta, 'actualizar en', coleccion);
+  }
+  return respuesta.json();
+}
+
+// Sustituye el registro entero (PUT): hay que enviar todos sus campos,
+// incluidos los que no cambian, porque desaparece lo que no se mande.
+export async function reemplazar(coleccion, id, registro) {
+  const respuesta = await fetch(URL_API + '/' + coleccion + '/' + encodeURIComponent(id), {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...registro, id }),
+  });
+
+  if (!respuesta.ok) {
+    throw errorDeRespuesta(respuesta, 'reemplazar en', coleccion);
+  }
+  return respuesta.json();
+}
+
+// Borra un elemento por id. Devuelve true si el servidor lo ha borrado.
+export async function borrar(coleccion, id) {
+  const respuesta = await fetch(URL_API + '/' + coleccion + '/' + encodeURIComponent(id), {
+    method: 'DELETE',
+  });
+
+  if (!respuesta.ok) {
+    throw errorDeRespuesta(respuesta, 'borrar en', coleccion);
+  }
   return true;
 }

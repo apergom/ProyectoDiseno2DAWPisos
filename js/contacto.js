@@ -2,6 +2,7 @@
 // Guarda los mensajes y recuerda nombre y correo en una cookie.
 
 import { crear } from './almacen.js';
+import { mensajeDeError } from './ui.js';
 import {
   MOTIVOS,
   validarNombre,
@@ -66,16 +67,24 @@ function iniciarContacto() {
 
   const control = prepararFormulario(formulario, validadores, guardarMensaje);
 
-  function guardarMensaje(datos) {
-    crear('mensajes', {
-      nombre: datos.nombre,
-      correo: datos.correo,
-      telefono: datos.telefono,
-      preferenciaLlamada: datos.preferenciaLlamada === true,
-      motivo: datos.motivo,
-      mensaje: datos.mensaje,
-      enviadoEl: new Date().toISOString()
-    });
+  // El alta viaja a la API: si falla, el formulario conserva lo escrito.
+  async function guardarMensaje(datos) {
+    try {
+      await crear('mensajes', {
+        nombre: datos.nombre,
+        correo: datos.correo,
+        telefono: datos.telefono,
+        preferenciaLlamada: datos.preferenciaLlamada === true,
+        motivo: datos.motivo,
+        mensaje: datos.mensaje,
+        enviadoEl: new Date().toISOString()
+      });
+    } catch (error) {
+      aviso.textContent = mensajeDeError(error, 'enviar el mensaje');
+      aviso.hidden = false;
+      aviso.classList.add('aviso--error');
+      return;
+    }
 
     guardarCookie(datos.nombre, datos.correo);
 
@@ -85,6 +94,7 @@ function iniciarContacto() {
 
     aviso.textContent = 'Mensaje enviado. Puedes verlo en «Mensajes enviados».';
     aviso.hidden = false;
+    aviso.classList.remove('aviso--error');
     campoNombre.focus();
   }
 

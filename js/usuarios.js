@@ -1,7 +1,9 @@
 // Registro y listado de usuarios del piso.
 // El mismo formulario crea y edita; la contraseña se guarda solo como hash.
+// Los datos llegan de la API: se piden con await y se actualiza una copia
+// local (usuarios) que es la que consultan los validadores de unicidad.
 
-import { obtenerTodos, obtenerPorId, crear, actualizar, borrar } from './almacen.js';
+import { obtenerTodos, obtenerPorId, crear, reemplazar, borrar } from './almacen.js';
 import {
   validarNombreUsuario,
   validarEmail,
@@ -13,7 +15,12 @@ import {
 } from './validacion.js';
 import { prepararFormulario } from './formulario.js';
 import { hashContrasena } from './contrasena.js';
-import { escapar } from './ui.js';
+import { escapar, pintarCargando, pintarError, mensajeDeError } from './ui.js';
+import { haySesion } from './sesion.js';
+
+// Copia de los usuarios leídos del servidor; la usan los validadores,
+// que son funciones síncronas y no pueden esperar a un fetch.
+let usuarios = [];
 
 const formulario = document.getElementById('formulario-usuario');
 
@@ -27,6 +34,7 @@ function iniciarRegistro() {
   const titulo = document.getElementById('titulo-registro');
   const subtitulo = document.getElementById('subtitulo-registro');
   const aviso = document.getElementById('aviso-usuarios');
+  const notaSesion = document.getElementById('nota-sesion-usuarios');
   const botonGuardar = document.getElementById('boton-guardar');
   const botonCancelar = document.getElementById('cancelar-edicion');
   const notaEdicion = document.getElementById('nota-edicion');
@@ -59,9 +67,22 @@ function iniciarRegistro() {
     return partes[2] + '/' + partes[1] + '/' + partes[0];
   }
 
-  function mostrarAviso(texto) {
+  function mostrarAviso(texto, esError) {
     aviso.textContent = texto;
     aviso.hidden = false;
+    aviso.classList.toggle('aviso--error', esError === true);
+  }
+
+  // Editar y borrar cuentas solo con sesión iniciada.
+  function conPermisos() {
+    return haySesion();
+  }
+
+  function reflejarPermisos() {
+    if (!notaSesion) {
+      return;
+    }
+    notaSesion.hidden = conPermisos();
   }
 
   // Nombre de usuario único (sin contar el que se está editando).
@@ -72,10 +93,9 @@ function iniciarRegistro() {
     }
 
     const idActual = Number(idOculto.value);
-    const usuarios = obtenerTodos('usuarios');
 
     for (const usuario of usuarios) {
-      if (usuario.id !== idActual && usuario.usuario.toLowerCase() === valor.trim().toLowerCase()) {
+      if (Number(usuario.id) !== idActual && usuario.usuario.toLowerCase() === valor.trim().toLowerCase()) {
         return 'Ese nombre de usuario ya está en uso.';
       }
     }
@@ -90,10 +110,9 @@ function iniciarRegistro() {
     }
 
     const idActual = Number(idOculto.value);
-    const usuarios = obtenerTodos('usuarios');
 
     for (const usuario of usuarios) {
-      if (usuario.id !== idActual && usuario.email.toLowerCase() === valor.trim().toLowerCase()) {
+      if (Number(usuario.id) !== idActual && usuario.email.toLowerCase() === valor.trim().toLowerCase()) {
         return 'Ya hay una cuenta con ese correo.';
       }
     }
@@ -115,7 +134,7 @@ function iniciarRegistro() {
     const id = Number(idOculto.value);
     const ahora = new Date().toISOString();
 
-    const usuario = {
+    const cambios = {
       usuario: datos.usuario,
       email: datos.email,
       fechaNacimiento: datos.fechaNacimiento,
@@ -126,20 +145,36 @@ function iniciarRegistro() {
     // La contraseña nunca se guarda tal cual: solo su hash.
     if (datos.contrasena) {
       try {
-        usuario.contrasenaHash = await hashContrasena(datos.contrasena);
+        cambios.contrasenaHash = await hashContrasena(datos.contrasena);
       } catch {
-        mostrarAviso('No se ha podido procesar la contraseña. Inténtalo de nuevo.');
+        mostrarAviso('No se ha podido procesar la contraseña. Inténtalo de nuevo.', true);
         return;
       }
     }
 
-    if (id) {
-      actualizar('usuarios', id, usuario);
-      mostrarAviso('Usuario actualizado. La contraseña se guarda como hash, nunca como texto.');
-    } else {
-      usuario.creadoEl = ahora;
-      crear('usuarios', usuario);
-      mostrarAviso('Usuario creado. La contraseña se guarda como hash, nunca como texto.');
+    try {
+      if (id) {
+        // PUT: sustituye el registro entero, así que antes se lee el que hay
+        // y se le enciman los cambios (grupoId, creadoEl, hash… no se pierden).
+        const previo = await obtenerPorId('usuarios', id);
+        if (!previo) {
+          mostrarAviso('Esa cuenta ya no existe en el servidor.', true);
+          return;
+        }
+
+        const actualizado = await reemplazar('usuarios', id, { ...previo, ...cambios });
+        guardarEnCopia(actualizado);
+        mostrarAviso('Usuario actualizado. La contraseña se guarda como hash, nunca como texto.', false);
+      } else {
+        cambios.creadoEl = ahora;
+        const creado = await crear('usuarios', cambios);
+        usuarios.push(creado);
+        mostrarAviso('Usuario creado. La contraseña se guarda como hash, nunca como texto.', false);
+      }
+    } catch (error) {
+      // Se conserva lo escrito en el formulario y se avisa del fallo.
+      mostrarAviso(mensajeDeError(error, 'guardar el usuario'), true);
+      return;
     }
 
     salirDeEdicion();
@@ -147,10 +182,25 @@ function iniciarRegistro() {
     pintarUsuarios();
   }
 
+  function guardarEnCopia(actualizado) {
+    const posicion = usuarios.findIndex(function (usuario) {
+      return Number(usuario.id) === Number(actualizado.id);
+    });
+    if (posicion === -1) {
+      usuarios.push(actualizado);
+    } else {
+      usuarios[posicion] = actualizado;
+    }
+  }
+
   // Rellena el formulario con los datos del usuario elegido.
   function cargarUsuario(id) {
-    const usuario = obtenerPorId('usuarios', id);
+    const usuario = usuarios.find(function (elemento) {
+      return Number(elemento.id) === Number(id);
+    });
+
     if (!usuario) {
+      mostrarAviso('No se ha encontrado la cuenta en los datos cargados.', true);
       return;
     }
 
@@ -194,7 +244,7 @@ function iniciarRegistro() {
   }
 
   function pintarUsuarios() {
-    const usuarios = obtenerTodos('usuarios');
+    reflejarPermisos();
 
     if (usuarios.length === 0) {
       resumen.textContent = 'Todavía no hay ninguna cuenta.';
@@ -206,10 +256,20 @@ function iniciarRegistro() {
       ? '1 usuario registrado'
       : usuarios.length + ' usuarios registrados';
 
+    const permisos = conPermisos();
     let html = '';
 
     for (const usuario of usuarios) {
       const edad = calcularEdad(usuario.fechaNacimiento);
+
+      let acciones = '';
+      if (permisos) {
+        acciones = `
+          <div class="acciones">
+            <button class="boton boton--secundario" type="button" data-accion="editar" data-id="${usuario.id}">Editar</button>
+            <button class="boton boton--peligro" type="button" data-accion="borrar" data-id="${usuario.id}">Borrar</button>
+          </div>`;
+      }
 
       html += `
         <li class="tarjeta tarjeta--fila">
@@ -218,14 +278,26 @@ function iniciarRegistro() {
             <span class="tarjeta__meta">${escapar(usuario.email)}</span>
             <span class="tarjeta__meta">Nacimiento: ${formatearFecha(usuario.fechaNacimiento)} · ${edad} años</span>
           </div>
-          <div class="acciones">
-            <button class="boton boton--secundario" type="button" data-accion="editar" data-id="${usuario.id}">Editar</button>
-            <button class="boton boton--peligro" type="button" data-accion="borrar" data-id="${usuario.id}">Borrar</button>
-          </div>
+          ${acciones}
         </li>`;
     }
 
     lista.innerHTML = html;
+  }
+
+  async function cargarUsuarios() {
+    pintarCargando(lista, 'Cargando usuarios…');
+    resumen.textContent = '';
+
+    try {
+      usuarios = await obtenerTodos('usuarios');
+    } catch (error) {
+      usuarios = [];
+      pintarError(lista, mensajeDeError(error, 'cargar los usuarios'), cargarUsuarios);
+      return;
+    }
+
+    pintarUsuarios();
   }
 
   // Delegación de eventos: un solo listener para editar y borrar.
@@ -238,29 +310,55 @@ function iniciarRegistro() {
     const id = Number(boton.dataset.id);
 
     if (boton.dataset.accion === 'editar') {
+      if (!conPermisos()) {
+        mostrarAviso('Inicia sesión para editar cuentas.', true);
+        return;
+      }
       cargarUsuario(id);
       return;
     }
 
     if (boton.dataset.accion === 'borrar') {
-      const usuario = obtenerPorId('usuarios', id);
-      if (!usuario) {
-        return;
-      }
-
-      const seguro = confirm('¿Borrar el usuario "' + usuario.usuario + '"? No se puede deshacer.');
-      if (seguro) {
-        const idActual = Number(idOculto.value);
-        borrar('usuarios', id);
-        mostrarAviso('Usuario borrado.');
-        if (idActual === id) {
-          salirDeEdicion();
-          control.limpiar();
-        }
-        pintarUsuarios();
-      }
+      borrarUsuario(id);
     }
   });
+
+  async function borrarUsuario(id) {
+    // Ocultar el botón no protege nada: aquí se vuelve a comprobar.
+    if (!conPermisos()) {
+      mostrarAviso('Inicia sesión para borrar cuentas.', true);
+      return;
+    }
+
+    const usuario = usuarios.find(function (elemento) {
+      return Number(elemento.id) === Number(id);
+    });
+    if (!usuario) {
+      return;
+    }
+
+    const seguro = confirm('¿Borrar el usuario "' + usuario.usuario + '"? No se puede deshacer.');
+    if (!seguro) {
+      return;
+    }
+
+    try {
+      await borrar('usuarios', id);
+      usuarios = usuarios.filter(function (elemento) {
+        return Number(elemento.id) !== Number(id);
+      });
+      mostrarAviso('Usuario borrado.', false);
+
+      const idActual = Number(idOculto.value);
+      if (idActual === id) {
+        salirDeEdicion();
+        control.limpiar();
+      }
+      pintarUsuarios();
+    } catch (error) {
+      mostrarAviso(mensajeDeError(error, 'borrar el usuario'), true);
+    }
+  }
 
   botonCancelar.addEventListener('click', function () {
     salirDeEdicion();
@@ -268,5 +366,5 @@ function iniciarRegistro() {
     campoUsuario.focus();
   });
 
-  pintarUsuarios();
+  cargarUsuarios();
 }

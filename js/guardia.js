@@ -1,39 +1,32 @@
 // Guardia de acceso. Se carga en el <head> para redirigir antes de pintar.
 // No usa módulos a propósito: tiene que ejecutarse cuanto antes.
+//
+// Comprueba la sesión de sessionStorage. Lo que no puede comprobar aquí es
+// si esa cuenta sigue existiendo en el servidor (eso lo hace la app con una
+// petición) porque este bloque es síncrono y se ejecuta antes de pintar nada.
 
 (function () {
-  var PREFIJO = 'planificador.v1.';
+  const CLAVE = 'planificador.v1.sesion';
 
-  function leer(coleccion) {
+  function leerSesion() {
     try {
-      var texto = localStorage.getItem(PREFIJO + coleccion);
+      const texto = sessionStorage.getItem(CLAVE);
       if (!texto) {
         return null;
       }
-      return JSON.parse(texto);
+      const sesion = JSON.parse(texto);
+      return sesion && sesion.usuarioId ? sesion : null;
     } catch {
       return null;
     }
   }
 
-  var pagina = window.location.pathname.split('/').pop();
+  let pagina = window.location.pathname.split('/').pop();
   if (!pagina) {
     pagina = 'index.html';
   }
 
-  var sesion = leer('sesion');
-  var usuarios = leer('usuarios') || [];
-
-  // Si la cuenta de la sesión ya no existe, se cierra la sesión.
-  if (sesion) {
-    var existe = usuarios.some(function (usuario) {
-      return Number(usuario.id) === Number(sesion.usuarioId);
-    });
-    if (!existe) {
-      localStorage.removeItem(PREFIJO + 'sesion');
-      sesion = null;
-    }
-  }
+  const sesion = leerSesion();
 
   // Al entrar en el login con sesión abierta se va directo al siguiente paso.
   if (pagina === 'login.html') {
@@ -43,7 +36,7 @@
     return;
   }
 
-  var conSesion = [
+  const conSesion = [
     'index.html',
     'detalle.html',
     'calendario.html',
@@ -52,7 +45,7 @@
     'nueva-tarea.html'
   ];
 
-  var conModo = [
+  const conModo = [
     'index.html',
     'detalle.html',
     'calendario.html',
@@ -69,21 +62,13 @@
     return;
   }
 
-  var usuario = null;
-  for (var i = 0; i < usuarios.length; i++) {
-    if (Number(usuarios[i].id) === Number(sesion.usuarioId)) {
-      usuario = usuarios[i];
-      break;
-    }
-  }
-
   if (!sesion.modo) {
     window.location.replace('grupo.html');
     return;
   }
 
   // El modo grupo necesita que la cuenta siga perteneciendo a un piso.
-  if (sesion.modo === 'grupo' && (!usuario || !usuario.grupoId)) {
+  if (sesion.modo === 'grupo' && !sesion.grupoId) {
     window.location.replace('grupo.html');
   }
 })();
