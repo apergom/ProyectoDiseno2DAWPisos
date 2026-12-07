@@ -82,9 +82,14 @@ body {
 
 .cabecera__marca {
   margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: var(--font-size-label);
   line-height: var(--line-height-label);
   font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .cabecera__volver {
@@ -113,19 +118,25 @@ body {
 
 .cabecera__sesion {
   margin-left: auto;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: var(--space-2);
 }
 
 .cabecera__usuario {
+  min-width: 0;
   font-size: var(--font-size-caption);
   color: var(--color-on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .cabecera__salir,
 .cabecera__entrar {
-  min-height: 36px;
+  flex-shrink: 0;
+  min-height: var(--size-touch);
   padding: 0 var(--space-3);
   border-radius: var(--radius-8);
   font-family: inherit;
@@ -213,18 +224,22 @@ h2 {
   white-space: nowrap;
 }
 
-/* Buscador de tareas */
+/* Buscador de tareas: rejilla con la búsqueda en su propia fila */
 
 .filtros {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  align-items: end;
   gap: var(--space-3);
   margin-top: var(--space-5);
   padding: var(--space-4);
   background: var(--color-surface-container);
   border-radius: var(--radius-8);
   box-shadow: var(--sombra-1);
+}
+
+.filtros > .campo:first-of-type {
+  grid-column: 1 / -1;
 }
 
 .campo {
@@ -298,9 +313,12 @@ h2 {
 
 .filtros__buscar {
   flex-shrink: 0;
+  padding-left: var(--space-5);
+  padding-right: var(--space-5);
 }
 
 .filtros__limpiar {
+  align-self: end;
   min-height: var(--size-touch);
   padding: 0 var(--space-2);
   background: none;
@@ -320,6 +338,39 @@ h2 {
   font-weight: 700;
 }
 
+.vacia--carga {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-on-surface-variant);
+  font-weight: 400;
+}
+
+.vacia--carga::before,
+.aviso--carga::before {
+  content: '';
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-outline);
+  border-top-color: var(--color-primary);
+  border-radius: var(--radius-full);
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vacia--carga::before,
+  .aviso--carga::before {
+    animation: none;
+  }
+}
+
 .vacia .boton {
   margin-left: var(--space-2);
 }
@@ -335,6 +386,15 @@ h2 {
 .ayuda h2 {
   margin: 0 0 var(--space-2);
   font-size: var(--font-size-heading-3);
+}
+
+.ayuda__caja {
+  background: var(--color-surface-container);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-8);
+  padding: var(--space-4);
+  max-height: 340px;
+  overflow: auto;
 }
 
 .ayuda__contenido {
@@ -671,6 +731,16 @@ h2 {
   color: var(--color-error);
 }
 
+.aviso--carga {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border-color: var(--color-outline-variant);
+  background: var(--color-surface-container);
+  color: var(--color-on-surface-variant);
+  font-weight: 400;
+}
+
 .enlace {
   color: var(--color-primary);
   font-weight: 700;
@@ -689,7 +759,9 @@ h2 {
 .contenido--formulario > section {
   width: 100%;
   max-width: 760px;
-  margin: 0 auto;
+  /* Solo el eje horizontal se centra: el margin-top de secciones como
+     .seccion-lista debe seguir mandando. */
+  margin-inline: auto;
 }
 
 .contenido--formulario > section:first-child {
@@ -817,7 +889,7 @@ h2 {
 }
 
 .acciones .boton {
-  min-height: 40px;
+  min-height: var(--size-touch);
   padding: var(--space-2) var(--space-3);
 }
 
@@ -836,17 +908,77 @@ h2 {
   body.app {
     display: grid;
     grid-template-columns: 240px minmax(0, 1fr);
-    grid-template-rows: 64px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
     min-height: 100vh;
   }
 
   body.app > .cabecera {
     grid-column: 1;
     grid-row: 1;
-    align-items: center;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: var(--space-2);
     border-right: 1px solid var(--color-outline-variant);
     border-bottom: 1px solid var(--color-outline-variant);
-    padding: var(--space-3);
+    padding: var(--space-4) var(--space-3);
+  }
+
+  /* En la barra lateral la cabecera es columna: nada se encoge ni se parte */
+  body.app > .cabecera .cabecera__marca {
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+  }
+
+  body.app > .cabecera .cabecera__sesion {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+    gap: var(--space-1);
+  }
+
+  body.app > .cabecera .cabecera__volver {
+    justify-content: flex-start;
+    padding-left: 0;
+  }
+
+  /* login.html no tiene navegación lateral: sin ese sitio que rellenar se
+     usa una sola columna con la cabecera arriba y el formulario centrado. */
+  body.app:not(:has(.navegacion)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.app:not(:has(.navegacion)) > .cabecera {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+    border-right: none;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  body.app:not(:has(.navegacion)) > .cabecera .cabecera__sesion {
+    margin-left: auto;
+    width: auto;
+    justify-content: flex-end;
+  }
+
+  body.app:not(:has(.navegacion)) > .cabecera .cabecera__volver {
+    order: -1;
+    flex-shrink: 0;
+  }
+
+  body.app:not(:has(.navegacion)) > .contenido,
+  body.app:not(:has(.navegacion)) > .contenido--formulario {
+    grid-column: 1;
+    grid-row: 2;
+    max-width: 480px;
+    margin: 0 auto;
+    padding-top: var(--space-7);
+  }
+
+  body.app:not(:has(.navegacion)) > .contenido--formulario > section {
+    max-width: 100%;
+    margin-inline: 0;
   }
 
   body.app > .contenido,
@@ -899,7 +1031,14 @@ h2 {
   }
 
   body.app .filtros {
-    max-width: 760px;
+    max-width: 880px;
+  }
+
+  /* Todo el contenido comparte el mismo borde izquierdo: las columnas estrechas
+     (formularios y fichas) no se centran, para no descolocar los títulos. */
+  body.app .contenido--formulario > section {
+    margin-left: 0;
+    margin-right: 0;
   }
 
   body.app .listado {
@@ -911,7 +1050,7 @@ h2 {
   }
 
   .contenido--formulario > section:first-child {
-    margin: 0 auto;
+    margin: 0;
   }
 
   .rejilla-acceso {
@@ -924,6 +1063,23 @@ h2 {
 @media (max-width: 767px) {
   .navegacion ul {
     justify-content: flex-start;
+  }
+
+  .navegacion a {
+    font-size: 10px;
+    line-height: 14px;
+    padding: var(--space-2) 6px;
+  }
+
+  /* La barra de abajo es fija: el contenido reserva su hueco para que
+     ni los campos ni los botones queden debajo. */
+  .contenido,
+  .contenido--formulario {
+    padding-bottom: calc(var(--space-8) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .navegacion {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   .contenido .boton--inline {

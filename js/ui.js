@@ -21,7 +21,7 @@ function pintarEstado(contenedor, clase, texto, rol) {
 
 // «Cargando…» mientras la petición no ha contestado todavía.
 export function pintarCargando(contenedor, texto) {
-  pintarEstado(contenedor, 'vacia', texto || 'Cargando…', 'status');
+  pintarEstado(contenedor, 'vacia vacia--carga', texto || 'Cargando…', 'status');
 }
 
 // Lista vacía: la petición ha ido bien pero no hay nada que mostrar.

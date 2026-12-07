@@ -36,7 +36,7 @@ function iniciar() {
 }
 
 async function cargar() {
-  mostrarAviso('Cargando…', false);
+  mostrarAviso('Cargando…', false, true);
 
   try {
     const usuario = await obtenerPorId('usuarios', sesion.usuarioId);
@@ -57,16 +57,19 @@ async function cargar() {
   }
 }
 
-function mostrarAviso(texto, esError) {
+// Muestra el aviso de la pantalla de acceso: de carga, de error o informativo.
+function mostrarAviso(texto, esError, cargando) {
   aviso.textContent = texto;
   aviso.hidden = false;
   aviso.classList.toggle('aviso--error', esError === true);
+  aviso.classList.toggle('aviso--carga', cargando === true);
 }
 
 function ocultarAviso() {
   aviso.textContent = '';
   aviso.hidden = true;
   aviso.classList.remove('aviso--error');
+  aviso.classList.remove('aviso--carga');
 }
 
 // Error con botón «Reintentar», igual que en los listados.
