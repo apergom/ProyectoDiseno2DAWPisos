@@ -1,5 +1,7 @@
 // Huella de la contraseña. Nunca se guarda el texto que escribe la persona.
 // Se usa SHA-256 cuando el navegador lo permite y una huella sencilla si no.
+// Solo la usa el registro de usuarios: el inicio de sesión no la comprueba
+// (en una app real esa comprobación la hace el servidor, nunca el navegador).
 
 function aHexadecimal(bytes) {
   let salida = '';
@@ -26,12 +28,4 @@ export async function hashContrasena(texto) {
     return 'sha256:' + aHexadecimal(new Uint8Array(resumen));
   }
   return huellaSencilla(texto);
-}
-
-export async function comprobarContrasena(texto, guardada) {
-  if (!guardada) {
-    return false;
-  }
-  const calculada = await hashContrasena(texto);
-  return calculada === guardada;
 }

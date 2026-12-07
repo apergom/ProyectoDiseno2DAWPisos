@@ -36,30 +36,34 @@
         </div>
 
         <div class="campo">
-          <label for="contrasena-login">Contraseña</label>
+          <label for="email-login">Correo electrónico</label>
           <input
-            id="contrasena-login"
-            name="contrasena"
-            type="password"
+            id="email-login"
+            name="email"
+            type="email"
             required
-            autocomplete="current-password"
-            aria-describedby="error-contrasena-login">
-          <p class="campo__error" id="error-contrasena-login" data-error-para="contrasena" aria-live="polite" hidden></p>
+            maxlength="120"
+            autocomplete="email"
+            aria-describedby="error-email-login">
+          <p class="campo__error" id="error-email-login" data-error-para="email" aria-live="polite" hidden></p>
         </div>
+
+        <p class="nota">El acceso está simulado: no se pide contraseña, porque en una app real la comprobaría el servidor y nunca el navegador.</p>
 
         <p class="aviso aviso--error" id="error-login" role="alert" hidden></p>
 
         <button class="boton boton--ancho" type="submit" id="boton-login">Entrar</button>
       </form>
 
+      <p class="nota" id="nota-entrado" hidden></p>
+
       <p class="nota" id="nota-sin-cuentas" hidden>Todavía no hay ninguna cuenta. Crea la primera desde <a class="enlace" href="registro.html">Registro</a>.</p>
 
       <p class="nota">¿No tienes cuenta? <a class="enlace" href="registro.html">Crear una cuenta nueva</a></p>
-
-      <p class="nota">¿Te registraste antes de activar el inicio de sesión? Entra en <a class="enlace" href="registro.html">Registro</a>, edita tu cuenta y asígnale una contraseña.</p>
     </section>
   </main>
 
+  <script type="module" src="js/sesion.js"></script>
   <script type="module" src="js/login.js"></script>
 </body>
 </html>
