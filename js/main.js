@@ -9,13 +9,14 @@ import {
   pintarProgreso,
   pintarCargando,
   pintarError,
+  pintarVacio,
   rellenarCategorias,
   rellenarPersonas,
   mensajeDeError
 } from './ui.js';
 
 // ---------------------------------------------------------------------------
-// Página del panel: listado + progreso.
+// Página del panel: listado + progreso + búsqueda, filtro y orden.
 // ---------------------------------------------------------------------------
 const listado = document.getElementById('listado');
 
@@ -23,58 +24,118 @@ if (listado) {
   iniciarPanel();
 }
 
-let tareasTodas = [];
+// Cuenta las peticiones en vuelo: si una respuesta llega tarde, se descarta.
+let peticiones = 0;
+let rellenosHechos = false;
+let temporizadorBusqueda = null;
 
 async function iniciarPanel() {
   pintarCargando(listado, 'Cargando tareas…');
 
   try {
-    const resultados = await Promise.all([
-      obtenerTodos('categorias'),
-      obtenerTodos('tareas')
-    ]);
-    const categorias = resultados[0];
-    tareasTodas = resultados[1];
-
+    const categorias = await obtenerTodos('categorias');
     rellenarCategorias(categorias);
-    rellenarPersonas(tareasTodas);
-    pintarListado(listado, tareasTodas);
-    pintarProgreso(tareasTodas);
+    await cargarTareas();
     cargarAyuda();
   } catch (error) {
-    pintarError(listado, mensajeDeError(error, 'cargar las tareas'), reiniciarPanel);
+    pintarError(listado, mensajeDeError(error, 'cargar el panel'), reiniciarPanel);
   }
 }
 
+// Vuelve a arrancar el panel desde cero (botón «Reintentar» del error inicial).
 function reiniciarPanel() {
+  rellenosHechos = false;
   iniciarPanel();
+}
+
+// Monta los criterios de la petición: lo que se busca, se filtra y se ordena
+// viajan en la URL, nunca en el cuerpo (el cuerpo es solo para guardar datos).
+function montarParametros() {
+  const parametros = new URLSearchParams();
+
+  const texto = document.getElementById('filtro-texto').value.trim();
+  const categoria = document.getElementById('filtro-categoria').value;
+  const persona = document.getElementById('filtro-persona').value;
+  const orden = document.getElementById('filtro-orden').value;
+
+  if (texto) {
+    parametros.set('q', texto); // q busca en todos los campos del registro
+  }
+  if (categoria) {
+    parametros.set('categoriaId', categoria);
+  }
+  if (persona) {
+    parametros.set('responsable', persona);
+  }
+  if (orden) {
+    const trozos = orden.split(':');
+    parametros.set('_sort', trozos[0]);
+    parametros.set('_order', trozos[1]);
+  }
+
+  return parametros;
+}
+
+async function cargarTareas() {
+  const peticion = ++peticiones;
+  const parametros = montarParametros();
+
+  pintarCargando(listado, 'Cargando tareas…');
+
+  try {
+    const tareas = await obtenerTodos('tareas', parametros);
+
+    // Otra petición más nueva ya está en camino: esta respuesta llega tarde.
+    if (peticion !== peticiones) {
+      return;
+    }
+
+    // La primera carga va sin criterios: sirve para rellenar el desplegable
+    // de personas con todas las que aparecen en los datos.
+    if (!rellenosHechos && parametros.toString() === '') {
+      rellenarPersonas(tareas);
+      rellenosHechos = true;
+    }
+
+    if (tareas.length === 0) {
+      pintarVacio(listado, 'No hay tareas que coincidan con la búsqueda.');
+    } else {
+      pintarListado(listado, tareas);
+    }
+
+    pintarProgreso(tareas);
+  } catch (error) {
+    if (peticion !== peticiones) {
+      return;
+    }
+    pintarError(listado, mensajeDeError(error, 'cargar las tareas'), cargarTareas);
+  }
 }
 
 const formulario = document.getElementById('filtros');
 
 if (formulario) {
-  // Al enviar el formulario se muestra solo lo que coincida con el filtro.
+  // Al enviar (o al pulsar Intro) se lanza la petición con los criterios actuales.
   formulario.addEventListener('submit', function (event) {
     event.preventDefault();
-
-    const categoria = document.getElementById('filtro-categoria').value;
-    const persona = document.getElementById('filtro-persona').value;
-
-    const tareasFiltradas = tareasTodas.filter(function (tarea) {
-      const coincideCategoria = categoria === '' || tarea.categoriaId === Number(categoria);
-      const coincidePersona = persona === '' || tarea.responsable === persona;
-      return coincideCategoria && coincidePersona;
-    });
-
-    pintarListado(listado, tareasFiltradas);
-    pintarProgreso(tareasFiltradas);
+    cargarTareas();
   });
 
-  // Botón Limpiar: vuelve a mostrar todas las tareas.
+  // El listado se actualiza mientras se escribe.
+  document.getElementById('filtro-texto').addEventListener('input', function () {
+    clearTimeout(temporizadorBusqueda);
+    temporizadorBusqueda = setTimeout(cargarTareas, 200);
+  });
+
+  // Categoría, persona y orden se aplican en cuanto cambian.
+  for (const id of ['filtro-categoria', 'filtro-persona', 'filtro-orden']) {
+    document.getElementById(id).addEventListener('change', cargarTareas);
+  }
+
+  // Botón Limpiar: se vacían los criterios y se vuelve a pedir todo.
   document.getElementById('filtro-limpiar').addEventListener('click', function () {
     formulario.reset();
-    pintarListado(listado, tareasTodas);
-    pintarProgreso(tareasTodas);
+    cargarTareas();
   });
 }
 

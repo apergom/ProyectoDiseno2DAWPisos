@@ -28,6 +28,15 @@
 
       <form class="filtros" id="filtros">
         <div class="campo">
+          <label for="filtro-texto">Buscar</label>
+          <input
+            id="filtro-texto"
+            name="texto"
+            type="search"
+            placeholder="Título, persona, descripción…"
+            autocomplete="off">
+        </div>
+        <div class="campo">
           <label for="filtro-categoria">Categoría</label>
           <select id="filtro-categoria" name="categoria">
             <option value="">Todas</option>
@@ -39,9 +48,21 @@
             <option value="">Todas</option>
           </select>
         </div>
+        <div class="campo">
+          <label for="filtro-orden">Ordenar por</label>
+          <select id="filtro-orden" name="orden">
+            <option value="">Por defecto</option>
+            <option value="titulo:asc">Título (A→Z)</option>
+            <option value="titulo:desc">Título (Z→A)</option>
+            <option value="responsable:asc">Persona (A→Z)</option>
+            <option value="id:desc">Últimas añadidas</option>
+          </select>
+        </div>
         <button class="boton filtros__buscar" type="submit">Buscar</button>
         <button class="filtros__limpiar" id="filtro-limpiar" type="button">Limpiar</button>
       </form>
+
+      <p class="nota" id="nota-filtros">La búsqueda, los filtros y el orden se combinan y los resuelve el servidor: viajan en la URL de la petición.</p>
 
       <ul class="listado" id="listado"></ul>
 
