@@ -1,0 +1,27 @@
+AYUDA RÁPIDA DEL PLANIFICADOR
+==============================
+
+1. Cómo se arranca la app
+   - Terminal 1: npm install (solo la primera vez) y después npm run api
+     para levantar la API falsa con json-server en http://localhost:3000.
+   - Terminal 2: abrir la web con Live Server (botón «Go Live» de la barra
+     de estado o Extensión: Live Server). La API y la web van en dos
+     terminales distintas.
+
+2. Panel de tareas (index.html)
+   - El buscador de texto, el filtro de categoría, el de persona y el
+     orden se combinan y los resuelve el servidor: todo viaja en la URL.
+   - El listado se actualiza mientras escribes y muestra «cargando»,
+     lista vacía o mensaje de error si la API no responde.
+
+3. Sesión
+   - Entra con tu nombre de usuario y tu correo desde «Iniciar sesión».
+   - Con sesión iniciada puedes editar y borrar cuentas y borrar los
+     mensajes de contacto; sin sesión, esas acciones no están disponibles.
+   - La sesión se guarda en sessionStorage: se borra al cerrar la pestaña
+     y no se comparte con otras pestañas.
+
+4. Si algo falla
+   - «Error ... al leer ...» o «el servidor no responde»: comprueba que
+     la terminal con npm run api sigue abierta y vuelve a intentarlo con
+     el botón «Reintentar».

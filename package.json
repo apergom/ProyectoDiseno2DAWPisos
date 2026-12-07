@@ -1,15 +1,17 @@
 {
   "name": "planificador-piso",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "Planificador de tareas del piso compartido - Hito 2 de 5 (formularios y localStorage)",
+  "description": "Planificador de tareas del piso compartido - Hito 3 de 5 (API REST con json-server)",
   "scripts": {
+    "api": "json-server --watch db.json",
     "lint": "eslint ."
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.15.0",
-    "globals": "^17.14.0"
+    "globals": "^17.14.0",
+    "json-server": "^0.17.4"
   }
 }
