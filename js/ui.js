@@ -147,7 +147,7 @@ export function pintarProgreso(tareas) {
     texto.textContent = hechas + ' de ' + total + ' completadas';
   }
   if (resumen) {
-    resumen.textContent = 'Semana del 13 al 19 · ' + total + ' tareas';
+    resumen.textContent = 'Semana del 13 al 19 · ' + (total === 1 ? '1 tarea' : total + ' tareas');
   }
 }
 

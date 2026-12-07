@@ -100,11 +100,11 @@ export function validarRepeticion(valor, campo) {
     original = campo.form.elements.contrasena.value;
   }
 
-  if (texto === '' && !esObligatorio(campo)) {
-    return null;
-  }
   if (texto === '') {
-    return 'Repite la contraseña.';
+    if (original !== '' || esObligatorio(campo)) {
+      return 'Repite la contraseña.';
+    }
+    return null;
   }
   if (texto !== original) {
     return 'Las contraseñas no coinciden.';

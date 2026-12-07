@@ -26,15 +26,18 @@ if (listado) {
 
 // Cuenta las peticiones en vuelo: si una respuesta llega tarde, se descarta.
 let peticiones = 0;
-let rellenosHechos = false;
 let temporizadorBusqueda = null;
 
 async function iniciarPanel() {
   pintarCargando(listado, 'Cargando tareas…');
 
   try {
-    const categorias = await obtenerTodos('categorias');
-    rellenarCategorias(categorias);
+    const datos = await Promise.all([
+      obtenerTodos('categorias'),
+      obtenerTodos('tareas')
+    ]);
+    rellenarCategorias(datos[0]);
+    rellenarPersonas(datos[1]);
     await cargarTareas();
     cargarAyuda();
   } catch (error) {
@@ -44,7 +47,6 @@ async function iniciarPanel() {
 
 // Vuelve a arrancar el panel desde cero (botón «Reintentar» del error inicial).
 function reiniciarPanel() {
-  rellenosHechos = false;
   iniciarPanel();
 }
 
@@ -77,6 +79,7 @@ function montarParametros() {
 }
 
 async function cargarTareas() {
+  clearTimeout(temporizadorBusqueda);
   const peticion = ++peticiones;
   const parametros = montarParametros();
 
@@ -88,13 +91,6 @@ async function cargarTareas() {
     // Otra petición más nueva ya está en camino: esta respuesta llega tarde.
     if (peticion !== peticiones) {
       return;
-    }
-
-    // La primera carga va sin criterios: sirve para rellenar el desplegable
-    // de personas con todas las que aparecen en los datos.
-    if (!rellenosHechos && parametros.toString() === '') {
-      rellenarPersonas(tareas);
-      rellenosHechos = true;
     }
 
     if (tareas.length === 0) {

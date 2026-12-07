@@ -16,7 +16,7 @@ import {
 import { prepararFormulario } from './formulario.js';
 import { hashContrasena } from './contrasena.js';
 import { escapar, pintarCargando, pintarError, mensajeDeError } from './ui.js';
-import { haySesion } from './sesion.js';
+import { haySesion, obtenerSesion, cerrarSesion, pintarCabecera } from './sesion.js';
 
 // Copia de los usuarios leídos del servidor; la usan los validadores,
 // que son funciones síncronas y no pueden esperar a un fetch.
@@ -348,6 +348,12 @@ function iniciarRegistro() {
         return Number(elemento.id) !== Number(id);
       });
       mostrarAviso('Usuario borrado.', false);
+
+      const sesionActual = obtenerSesion();
+      if (sesionActual && Number(sesionActual.usuarioId) === Number(id)) {
+        cerrarSesion();
+        pintarCabecera();
+      }
 
       const idActual = Number(idOculto.value);
       if (idActual === id) {

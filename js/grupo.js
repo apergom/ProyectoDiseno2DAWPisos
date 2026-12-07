@@ -76,6 +76,7 @@ function ocultarAviso() {
 function mostrarFallo(error, accion) {
   aviso.textContent = mensajeDeError(error, accion) + ' ';
   aviso.hidden = false;
+  aviso.classList.remove('aviso--carga');
   aviso.classList.add('aviso--error');
 
   const boton = document.createElement('button');

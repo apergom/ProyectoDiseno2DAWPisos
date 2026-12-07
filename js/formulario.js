@@ -102,8 +102,14 @@ export function prepararFormulario(formulario, validadores, alGuardar) {
   formulario.addEventListener('change', alCambiar);
 
   // Al enviar se validan todos; si hay errores, el foco va al primero.
+  let guardando = false;
+
   formulario.addEventListener('submit', function (event) {
     event.preventDefault();
+
+    if (guardando) {
+      return;
+    }
 
     let primerError = null;
 
@@ -121,7 +127,10 @@ export function prepararFormulario(formulario, validadores, alGuardar) {
       return;
     }
 
-    alGuardar(leerDatos(campos));
+    guardando = true;
+    Promise.resolve(alGuardar(leerDatos(campos))).finally(function () {
+      guardando = false;
+    });
   });
 
   function limpiarErrores() {
