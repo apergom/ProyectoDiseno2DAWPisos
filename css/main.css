@@ -3,10 +3,7 @@
 @layer settings {
   :root {
     color-scheme: light dark;
-    /* ================================================================
-       Tipografía · Paso 4
-       Inter400 y700 (Google Fonts). Tamaños y alturas de línea en rem.
-       ================================================================ */
+    /* Tipografía — Inter 400/700 (Google Fonts) */
     --font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-weight-regular: 400;
     --font-weight-bold: 700;
@@ -22,6 +19,7 @@
     --line-height-label: 1.25rem;
     --font-size-caption: 0.875rem;
     --line-height-caption: 1.25rem;
+    /* Atajos font: (peso, tamaño/línea, familia) para font: var(--…) */
     --font-heading-1: var(--font-weight-bold) var(--font-size-heading-1) /
       var(--line-height-heading-1) var(--font-family-base);
     --font-heading-2: var(--font-weight-bold) var(--font-size-heading-2) /
@@ -34,11 +32,7 @@
       var(--line-height-label) var(--font-family-base);
     --font-caption: var(--font-weight-regular) var(--font-size-caption) /
       var(--line-height-caption) var(--font-family-base);
-    /* ================================================================
-       Colores primitivos · Paso 3
-       Escala50–900 con el tono fijo; los de estado traen solo los pasos
-       que necesitan. Nunca se usan directamente en componentes.
-       ================================================================ */
+    /* Primitivos — solo para construir semánticas y muestras de color */
     /* Principal · teal */
     --teal-50: #f4fbfb;
     --teal-100: #e0f4f5;
@@ -62,6 +56,7 @@
     --indigo-800: #251b6a;
     --indigo-900: #1b1641;
     /* Neutros */
+    --neutral-0: #ffffff;
     --neutral-50: #f9fbfb;
     --neutral-100: #f0f4f5;
     --neutral-200: #e1e8ea;
@@ -85,17 +80,15 @@
     --amber-400: #f7bc45;
     --amber-700: #8e6410;
     --amber-900: #47330a;
-    /* ================================================================
-       Colores semánticos · Paso3 (25 tokens, luz y oscuro)
-       light-dark(claro, oscuro): sin selectores, un valor por token.
-       Contraste verificado AA en los dos modos (Figma «03 · Contraste»).
-       ================================================================ */
+    /* Semánticos — contraste AA verificado en los dos modos (Figma «03 · Contraste») */
     --color-primary: light-dark(#187577, #8ee0e1);
-    --color-primary-hover: light-dark(#145657, #56d5d7);
-    --color-primary-pressed: light-dark(#113b3b, #2bc2c5);
+    --color-primary-hover: light-dark(#145657, #c0eced);
+    --color-primary-pressed: light-dark(#113b3b, #e0f4f5);
     --color-primary-container: light-dark(#e0f4f5, #113b3b);
+    --color-on-primary-container: light-dark(#113b3b, #e0f4f5);
     --color-secondary: light-dark(#3521ba, #a69ce2);
     --color-secondary-container: light-dark(#e6e3f7, #1b1641);
+    --color-on-secondary-container: light-dark(#1b1641, #cdc8ef);
     --color-on-primary: light-dark(#ffffff, #1b2123);
     --color-on-secondary: light-dark(#ffffff, #1b2123);
     --color-surface: light-dark(#f9fbfb, #1b2123);
@@ -103,7 +96,7 @@
     --color-on-surface: light-dark(#1b2123, #f9fbfb);
     --color-on-surface-variant: light-dark(#596669, #c5d0d3);
     --color-on-surface-disabled: light-dark(#9dacaf, #75868a);
-    --color-surface-disabled: light-dark(#f0f4f5, #434e51);
+    --color-surface-disabled: light-dark(#f0f4f5, #2d3739);
     --color-outline: light-dark(#75868a, #75868a);
     --color-outline-variant: light-dark(#e1e8ea, #434e51);
     --color-error: light-dark(#b8331e, #f4a69a);
@@ -112,12 +105,8 @@
     --color-on-success: light-dark(#ffffff, #1b2123);
     --color-warning: light-dark(#8e6410, #f7bc45);
     --color-on-warning: light-dark(#ffffff, #1b2123);
-    --color-focus-ring: light-dark(#187577, #8ee0e1);
-    --color-chip-pendiente: light-dark(#8e6410, #f7bc45);
-    --color-chip-hecha: light-dark(#257e4a, #a0e3bc);
-    /* ================================================================
-       Espaciado · Paso5 — base4 px
-       ================================================================ */
+    --color-focus-ring: light-dark(#209b9d, #56d5d7);
+    /* Espaciado — base4 px */
     --space-1: 0.25rem;
     --space-2: 0.5rem;
     --space-3: 0.75rem;
@@ -134,21 +123,17 @@
     --radius-full: 999px;
     /* Trazo de borde */
     --stroke-1: 1px;
-    /* ================================================================
-       Tamaño · Paso5
-       ================================================================ */
+    --stroke-2: 2px;
+    /* Tamaño */
     --size-touch: 2.75rem;
     --size-content-mobile: 20.5rem;
-    /* ================================================================
-       Elevación · Paso5 — cuatro niveles (0 es plano)
-       ================================================================ */
+    --size-sidebar: 15rem;
+    /* Elevación — cuatro niveles (0 es plano) */
     --elevation-0: none;
     --elevation-1: 0 1px 3px #0000001f, 0 1px 2px #00000014;
     --elevation-2: 0 4px 12px #0000001f, 0 2px 4px #00000014;
     --elevation-3: 0 12px 32px #00000029, 0 4px 8px #0000001f;
-    /* ================================================================
-       Movimiento — respetado con prefers-reduced-motion
-       ================================================================ */
+    /* Movimiento — respetado con prefers-reduced-motion */
     --duration-fast: 150ms;
     --duration-base: 200ms;
   }
@@ -221,7 +206,7 @@
     text-decoration-thickness: 2px;
   }
   a:focus-visible {
-    outline: 3px solid var(--color-primary);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
   }
 }
@@ -252,13 +237,15 @@
     --boton-bg: var(--color-primary);
     --boton-fg: var(--color-on-primary);
     --boton-border: var(--color-primary);
+    --boton-hover: var(--color-primary-hover);
+    --boton-pressed: var(--color-primary-pressed);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
     min-block-size: 3rem;
     padding: var(--space-2) var(--space-5);
-    border: 2px solid var(--boton-border);
+    border: var(--stroke-2) solid var(--boton-border);
     border-radius: var(--radius-8);
     background-color: var(--boton-bg);
     color: var(--boton-fg);
@@ -273,18 +260,24 @@
     }
   }
   .boton:hover {
-    background-color: color-mix(in oklch, var(--boton-bg), black 12%);
-    border-color: color-mix(in oklch, var(--boton-border), black 12%);
+    background-color: var(--boton-hover);
+    border-color: var(--boton-hover);
   }
   .boton:focus-visible {
-    outline: 3px solid var(--color-primary);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
   }
   .boton:active {
+    background-color: var(--boton-pressed);
+    border-color: var(--boton-pressed);
     scale: 0.97;
   }
   .boton:disabled, .boton[aria-disabled=true] {
-    opacity: 0.5;
+    --boton-bg: var(--color-surface-disabled);
+    --boton-fg: var(--color-on-surface-disabled);
+    --boton-border: var(--color-surface-disabled);
+    --boton-hover: var(--color-surface-disabled);
+    --boton-pressed: var(--color-surface-disabled);
     cursor: not-allowed;
   }
   .boton[aria-busy=true] {
@@ -294,7 +287,7 @@
     content: "";
     inline-size: 1em;
     block-size: 1em;
-    border: 2px solid currentColor;
+    border: var(--stroke-2) solid currentColor;
     border-block-start-color: transparent;
     border-radius: var(--radius-full);
   }
@@ -307,14 +300,8 @@
     --boton-bg: transparent;
     --boton-fg: var(--color-primary);
     --boton-border: var(--color-primary);
-  }
-  .boton--secundario:hover {
-    background-color: color-mix(in oklch, var(--color-primary), transparent 90%);
-  }
-  .boton--peligro {
-    --boton-bg: var(--color-error);
-    --boton-fg: var(--color-on-error);
-    --boton-border: var(--color-error);
+    --boton-hover: var(--color-primary-container);
+    --boton-pressed: var(--color-primary-container);
   }
   .boton--ancho {
     inline-size: 100%;
@@ -329,44 +316,46 @@
     }
   }
   .icono-boton {
+    --icono-boton-bg: transparent;
     --icono-boton-fg: var(--color-on-surface);
+    --icono-boton-hover: color-mix(in oklch, var(--color-on-surface), transparent 92%);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-inline-size: 2.75rem;
-    min-block-size: 2.75rem;
+    min-inline-size: var(--size-touch);
+    min-block-size: var(--size-touch);
     padding: var(--space-2);
     border: none;
-    border-radius: var(--radius-full);
-    background-color: transparent;
+    border-radius: var(--radius-8);
+    background-color: var(--icono-boton-bg);
     color: var(--icono-boton-fg);
     cursor: pointer;
   }
   @media (prefers-reduced-motion: no-preference) {
     .icono-boton {
-      transition: background-color var(--duration-fast) ease;
+      transition: background-color var(--duration-fast) ease, scale var(--duration-fast) ease;
     }
   }
   .icono-boton:hover {
-    background-color: color-mix(in oklch, var(--color-on-surface), transparent 92%);
+    background-color: var(--icono-boton-hover);
   }
   .icono-boton:focus-visible {
-    outline: 3px solid var(--color-primary);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
   }
   .icono-boton:active {
-    scale: 0.95;
+    scale: 0.97;
   }
   .icono-boton:disabled, .icono-boton[aria-disabled=true] {
-    opacity: 0.5;
+    --icono-boton-bg: transparent;
+    --icono-boton-hover: transparent;
+    --icono-boton-fg: var(--color-on-surface-disabled);
     cursor: not-allowed;
   }
   .icono-boton--relleno {
+    --icono-boton-bg: var(--color-primary);
     --icono-boton-fg: var(--color-on-primary);
-    background-color: var(--color-primary);
-  }
-  .icono-boton--relleno:hover {
-    background-color: color-mix(in oklch, var(--color-primary), black 12%);
+    --icono-boton-hover: var(--color-primary-hover);
   }
   .campo {
     display: flex;
@@ -378,10 +367,10 @@
     color: var(--color-on-surface);
   }
   .campo__control {
-    min-block-size: 2.75rem;
+    min-block-size: var(--size-touch);
     padding: var(--space-2) var(--space-3);
-    border: 1px solid var(--color-outline);
-    border-radius: var(--radius-8);
+    border: var(--stroke-1) solid var(--color-outline);
+    border-radius: var(--radius-4);
     background-color: var(--color-surface-container);
     color: var(--color-on-surface);
     font: var(--font-body);
@@ -390,17 +379,19 @@
     color: var(--color-on-surface-variant);
   }
   .campo__control:focus-visible {
-    outline: 3px solid var(--color-primary);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
     border-color: var(--color-primary);
   }
   .campo__control:disabled {
-    opacity: 0.5;
+    background-color: var(--color-surface-disabled);
+    border-color: var(--color-outline-variant);
+    color: var(--color-on-surface-disabled);
     cursor: not-allowed;
   }
   .campo__control:user-invalid {
     border-color: var(--color-error);
-    border-width: 2px;
+    box-shadow: inset 0 0 0 1px var(--color-error);
   }
   .campo__ayuda {
     margin: 0;
@@ -414,7 +405,15 @@
     color: var(--color-error);
   }
   .campo__error::before {
-    content: "⚠ ";
+    content: "";
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    margin-inline-end: 0.25em;
+    vertical-align: -0.125em;
+    background-color: currentColor;
+    -webkit-mask: url("../img/iconos/circulo-alerta.svg") center/contain no-repeat;
+    mask: url("../img/iconos/circulo-alerta.svg") center/contain no-repeat;
   }
   .campo:has(.campo__control:user-invalid) .campo__error {
     display: block;
@@ -425,14 +424,16 @@
     gap: var(--space-3);
   }
   .chip {
-    --chip-color: var(--color-on-surface-variant);
+    --chip-bg: var(--color-outline-variant);
+    --chip-fg: var(--color-on-surface);
+    --chip-icono: url("../img/iconos/circulo.svg");
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
     padding: var(--space-1) var(--space-3);
-    border: 2px solid var(--chip-color);
     border-radius: var(--radius-full);
-    color: var(--chip-color);
+    background-color: var(--chip-bg);
+    color: var(--chip-fg);
     font: var(--font-label);
   }
   .chip::before {
@@ -443,17 +444,20 @@
     -webkit-mask: var(--chip-icono) center/contain no-repeat;
     mask: var(--chip-icono) center/contain no-repeat;
   }
+  .chip--pendiente {
+    --chip-bg: var(--color-warning);
+    --chip-fg: var(--color-on-warning);
+    --chip-icono: url("../img/iconos/circulo.svg");
+  }
   .chip--curso {
-    --chip-color: var(--color-secondary);
+    --chip-bg: var(--color-secondary);
+    --chip-fg: var(--color-on-secondary);
     --chip-icono: url("../img/iconos/reloj.svg");
   }
   .chip--hecha {
-    --chip-color: var(--color-success);
+    --chip-bg: var(--color-success);
+    --chip-fg: var(--color-on-success);
     --chip-icono: url("../img/iconos/palomita.svg");
-  }
-  .chip--pendiente {
-    --chip-color: var(--color-warning);
-    --chip-icono: url("../img/iconos/circulo.svg");
   }
 }
 @layer utilities {

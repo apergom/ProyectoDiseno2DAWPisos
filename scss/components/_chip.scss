@@ -1,20 +1,19 @@
-// Components — Chip de estado (Figma: «Chip de estado»: pendiente,
-// en curso y hecha — siempre icono + texto + color).
-
 .chip {
-  --chip-color: var(--color-on-surface-variant);
+  --chip-bg: var(--color-outline-variant);
+  --chip-fg: var(--color-on-surface);
+  --chip-icono: url("../img/iconos/circulo.svg");
 
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
   padding: var(--space-1) var(--space-3);
-  border: 2px solid var(--chip-color);
   border-radius: var(--radius-full);
-  color: var(--chip-color);
+  background-color: var(--chip-bg);
+  color: var(--chip-fg);
   font: var(--font-label);
 
   &::before {
-    // Icono decorativo: el texto ya dice el estado
+    // Decorativo: el texto ya dice el estado
     content: "";
     inline-size: 0.75rem;
     block-size: 0.75rem;
@@ -23,18 +22,21 @@
     mask: var(--chip-icono) center / contain no-repeat;
   }
 
+  &--pendiente {
+    --chip-bg: var(--color-warning);
+    --chip-fg: var(--color-on-warning);
+    --chip-icono: url("../img/iconos/circulo.svg");
+  }
+
   &--curso {
-    --chip-color: var(--color-secondary);
+    --chip-bg: var(--color-secondary);
+    --chip-fg: var(--color-on-secondary);
     --chip-icono: url("../img/iconos/reloj.svg");
   }
 
   &--hecha {
-    --chip-color: var(--color-success);
+    --chip-bg: var(--color-success);
+    --chip-fg: var(--color-on-success);
     --chip-icono: url("../img/iconos/palomita.svg");
-  }
-
-  &--pendiente {
-    --chip-color: var(--color-warning);
-    --chip-icono: url("../img/iconos/circulo.svg");
   }
 }

@@ -1,9 +1,6 @@
-// Settings — breakpoints. Variables de Sass: solo existen al compilar,
-// porque var() no funciona dentro de la condición de una media query.
-// El valor de cada breakpoint se justifica en ORBITA3.md por el ancho de
-// cada persona (Álex 360, Samuel con portátil 1280).
+// Variables de Sass: var() no funciona en la condición de una media query.
 
-$bp-sm: 30rem;  // 480 px — móviles muy estrechos
-$bp-md: 48rem;  // 768 px — tableta / portátil pequeño
-$bp-lg: 64rem;  // 1024 px — portátil de Samuel
-$bp-xl: 80rem;  // 1280 px — desktop de la retícula de Figma
+$bp-sm: 30rem;  // 480 px
+$bp-md: 48rem;  // 768 px
+$bp-lg: 64rem;  // 1024 px
+$bp-xl: 80rem;  // 1280 px

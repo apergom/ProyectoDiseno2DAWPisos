@@ -1,6 +1,3 @@
-// Objects — cuadrícula: tantas columnas como quepan, nunca por debajo
-// de un ancho mínimo. El hueco lo decide el contenedor.
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(var(--grid-min, 16rem), 1fr));

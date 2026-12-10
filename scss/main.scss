@@ -1,8 +1,6 @@
-// Planificador — hoja principal. Compila a css/main.css (la única que carga el HTML).
-//
-// Orden del triángulo ITCSS: primero lo que afecta a todo, después lo que
-// afecta a muy poco. Como @use no puede escribirse dentro de un @layer,
-// cada capa se carga con meta.load-css() y el orden lo garantiza el navegador.
+// Planificador — hoja principal; compila a css/main.css (la única que carga el HTML).
+// Orden ITCSS. @use no puede ir dentro de un @layer, así que cada capa se
+// carga con meta.load-css() y el orden lo fija el navegador.
 
 @use "sass:meta";
 

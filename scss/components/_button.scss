@@ -1,23 +1,19 @@
-// Components — Botón (Figma: «Botón primario / secundario», estados
-// normal, hover, foco, pulsado, desactivado y carga).
-// Cada variante solo cambia sus tokens de componente; el resto se escribe
-// una sola vez. Sin márgenes ni anchos: lo coloca quien lo contiene.
-
 @use "../tools/mixins" as *;
 
 .boton {
-  // Tokens de componente
   --boton-bg: var(--color-primary);
   --boton-fg: var(--color-on-primary);
   --boton-border: var(--color-primary);
+  --boton-hover: var(--color-primary-hover);
+  --boton-pressed: var(--color-primary-pressed);
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-block-size: 3rem; // 48 px, altura mínima del componente en Figma
+  min-block-size: 3rem; // 48 px
   padding: var(--space-2) var(--space-5);
-  border: 2px solid var(--boton-border);
+  border: var(--stroke-2) solid var(--boton-border);
   border-radius: var(--radius-8);
   background-color: var(--boton-bg);
   color: var(--boton-fg);
@@ -34,8 +30,8 @@
   }
 
   &:hover {
-    background-color: color-mix(in oklch, var(--boton-bg), black 12%);
-    border-color: color-mix(in oklch, var(--boton-border), black 12%);
+    background-color: var(--boton-hover);
+    border-color: var(--boton-hover);
   }
 
   &:focus-visible {
@@ -43,16 +39,21 @@
   }
 
   &:active {
+    background-color: var(--boton-pressed);
+    border-color: var(--boton-pressed);
     scale: 0.97;
   }
 
   &:disabled,
   &[aria-disabled="true"] {
-    opacity: 0.5;
+    --boton-bg: var(--color-surface-disabled);
+    --boton-fg: var(--color-on-surface-disabled);
+    --boton-border: var(--color-surface-disabled);
+    --boton-hover: var(--color-surface-disabled);
+    --boton-pressed: var(--color-surface-disabled);
     cursor: not-allowed;
   }
 
-  // Carga: el ancho no salta y el texto sigue visible para todos
   &[aria-busy="true"] {
     cursor: progress;
 
@@ -60,7 +61,7 @@
       content: "";
       inline-size: 1em;
       block-size: 1em;
-      border: 2px solid currentColor;
+      border: var(--stroke-2) solid currentColor;
       border-block-start-color: transparent;
       border-radius: var(--radius-full);
 
@@ -74,16 +75,8 @@
     --boton-bg: transparent;
     --boton-fg: var(--color-primary);
     --boton-border: var(--color-primary);
-
-    &:hover {
-      background-color: color-mix(in oklch, var(--color-primary), transparent 90%);
-    }
-  }
-
-  &--peligro {
-    --boton-bg: var(--color-error);
-    --boton-fg: var(--color-on-error);
-    --boton-border: var(--color-error);
+    --boton-hover: var(--color-primary-container);
+    --boton-pressed: var(--color-primary-container);
   }
 
   &--ancho {

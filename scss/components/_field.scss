@@ -1,8 +1,3 @@
-// Components — Campo de formulario (Figma: «Campo de formulario»,
-// estados normal, foco, error y desactivado).
-// Agrupa etiqueta, control y mensaje de error. El error solo aparece
-// cuando hace falta (:user-invalid + :has), sin JavaScript.
-
 @use "../tools/mixins" as *;
 
 .campo {
@@ -16,10 +11,10 @@
   }
 
   &__control {
-    min-block-size: 2.75rem; // 44 px
+    min-block-size: var(--size-touch); // 44 px
     padding: var(--space-2) var(--space-3);
-    border: 1px solid var(--color-outline);
-    border-radius: var(--radius-8);
+    border: var(--stroke-1) solid var(--color-outline);
+    border-radius: var(--radius-4);
     background-color: var(--color-surface-container);
     color: var(--color-on-surface);
     font: var(--font-body);
@@ -34,14 +29,16 @@
     }
 
     &:disabled {
-      opacity: 0.5;
+      background-color: var(--color-surface-disabled);
+      border-color: var(--color-outline-variant);
+      color: var(--color-on-surface-disabled);
       cursor: not-allowed;
     }
 
-    // El aviso llega después de que la persona ha tocado el campo
+    // El aviso solo aparece tras tocar el campo, no al cargar
     &:user-invalid {
       border-color: var(--color-error);
-      border-width: 2px; // el color nunca es la única pista
+      box-shadow: inset 0 0 0 1px var(--color-error);
     }
   }
 
@@ -59,11 +56,18 @@
 
     // Icono + texto: nunca solo color (WCAG 1.4.1)
     &::before {
-      content: "⚠ ";
+      content: "";
+      display: inline-block;
+      inline-size: 1em;
+      block-size: 1em;
+      margin-inline-end: 0.25em;
+      vertical-align: -0.125em;
+      background-color: currentColor;
+      -webkit-mask: url("../img/iconos/circulo-alerta.svg") center / contain no-repeat;
+      mask: url("../img/iconos/circulo-alerta.svg") center / contain no-repeat;
     }
   }
 
-  // El bloque entero se marca cuando el control tiene un error
   &:has(.campo__control:user-invalid) .campo__error {
     display: block;
   }

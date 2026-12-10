@@ -1,13 +1,8 @@
-// Tools — mixins del sistema. No generan CSS por sí solos.
-// Se cargan con @use desde el fichero que los necesita.
-
-// Anillo de foco: mismo foco en todos los componentes (WCAG 2.4.7).
-@mixin focus-ring($color: var(--color-primary)) {
-  outline: 3px solid $color;
+@mixin focus-ring($color: var(--color-focus-ring)) {
+  outline: 2px solid $color;
   outline-offset: 2px;
 }
 
-// Breakpoint mobile first: a partir de un ancho dado.
 @mixin from($width) {
   @media (width >= $width) {
     @content;
