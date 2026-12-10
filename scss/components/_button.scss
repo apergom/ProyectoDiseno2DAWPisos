@@ -1,0 +1,103 @@
+// Components — Botón (Figma: «Botón primario / secundario», estados
+// normal, hover, foco, pulsado, desactivado y carga).
+// Cada variante solo cambia sus tokens de componente; el resto se escribe
+// una sola vez. Sin márgenes ni anchos: lo coloca quien lo contiene.
+
+@use "../tools/mixins" as *;
+
+.boton {
+  // Tokens de componente
+  --boton-bg: var(--color-primary);
+  --boton-fg: var(--color-on-primary);
+  --boton-border: var(--color-primary);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: 3rem; // 48 px, altura mínima del componente en Figma
+  padding: var(--space-2) var(--space-5);
+  border: 2px solid var(--boton-border);
+  border-radius: var(--radius-8);
+  background-color: var(--boton-bg);
+  color: var(--boton-fg);
+  font: var(--font-label);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color var(--duration-fast) ease,
+      border-color var(--duration-fast) ease,
+      scale var(--duration-fast) ease;
+  }
+
+  &:hover {
+    background-color: color-mix(in oklch, var(--boton-bg), black 12%);
+    border-color: color-mix(in oklch, var(--boton-border), black 12%);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:active {
+    scale: 0.97;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  // Carga: el ancho no salta y el texto sigue visible para todos
+  &[aria-busy="true"] {
+    cursor: progress;
+
+    &::after {
+      content: "";
+      inline-size: 1em;
+      block-size: 1em;
+      border: 2px solid currentColor;
+      border-block-start-color: transparent;
+      border-radius: var(--radius-full);
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: boton-girar 700ms linear infinite;
+      }
+    }
+  }
+
+  &--secundario {
+    --boton-bg: transparent;
+    --boton-fg: var(--color-primary);
+    --boton-border: var(--color-primary);
+
+    &:hover {
+      background-color: color-mix(in oklch, var(--color-primary), transparent 90%);
+    }
+  }
+
+  &--peligro {
+    --boton-bg: var(--color-error);
+    --boton-fg: var(--color-on-error);
+    --boton-border: var(--color-error);
+  }
+
+  &--ancho {
+    inline-size: 100%;
+  }
+
+  &--inline {
+    min-block-size: 2.75rem;
+    padding-inline: var(--space-3);
+  }
+}
+
+@keyframes boton-girar {
+  to {
+    rotate: 360deg;
+  }
+}

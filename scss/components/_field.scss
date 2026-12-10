@@ -1,0 +1,76 @@
+// Components — Campo de formulario (Figma: «Campo de formulario»,
+// estados normal, foco, error y desactivado).
+// Agrupa etiqueta, control y mensaje de error. El error solo aparece
+// cuando hace falta (:user-invalid + :has), sin JavaScript.
+
+@use "../tools/mixins" as *;
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  &__etiqueta {
+    font: var(--font-label);
+    color: var(--color-on-surface);
+  }
+
+  &__control {
+    min-block-size: 2.75rem; // 44 px
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-8);
+    background-color: var(--color-surface-container);
+    color: var(--color-on-surface);
+    font: var(--font-body);
+
+    &::placeholder {
+      color: var(--color-on-surface-variant);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+      border-color: var(--color-primary);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    // El aviso llega después de que la persona ha tocado el campo
+    &:user-invalid {
+      border-color: var(--color-error);
+      border-width: 2px; // el color nunca es la única pista
+    }
+  }
+
+  &__ayuda {
+    margin: 0;
+    font: var(--font-caption);
+    color: var(--color-on-surface-variant);
+  }
+
+  &__error {
+    display: none;
+    margin: 0;
+    font: var(--font-caption);
+    color: var(--color-error);
+
+    // Icono + texto: nunca solo color (WCAG 1.4.1)
+    &::before {
+      content: "⚠ ";
+    }
+  }
+
+  // El bloque entero se marca cuando el control tiene un error
+  &:has(.campo__control:user-invalid) .campo__error {
+    display: block;
+  }
+
+  &--casilla {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+}

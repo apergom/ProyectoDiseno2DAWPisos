@@ -1,0 +1,190 @@
+// Settings — tokens del sistema (Paso 3 y5 del proyecto, datos de Figma).
+//
+// Este es el ÚNICO fichero donde aparecen valores de tokens: el resto del
+// CSS solo hace `var(--…)`. Dos familias:
+//
+//   1. Primitivas — el valor directo (teal-700, neutral-900…). Solo se
+//      usan para construir semánticas y para muestras de color.
+//   2. Semánticas — lo que consume el CSS (`--color-primary`, `--space-4`…).
+//      Las de color llevan `light-dark(valor-claro, valor-oscuro)`: un solo
+//      valor por token y el modo oscuro sale solo con `color-scheme`.
+//
+// Los tamaños van en rem para que sigan la escala tipográfica al cambiar
+// el tamaño de letra raíz; las sombras y las medidas de pantalla, en px.
+
+:root {
+  color-scheme: light dark;
+
+  /* ================================================================
+     Tipografía · Paso 4
+     Inter400 y700 (Google Fonts). Tamaños y alturas de línea en rem.
+     ================================================================ */
+
+  --font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+
+  --font-size-heading-1: 2rem;      // 32 px
+  --line-height-heading-1: 2.5rem;  // 40 px
+  --font-size-heading-2: 1.5rem;    // 24 px
+  --line-height-heading-2: 2rem;    // 32 px
+  --font-size-heading-3: 1.25rem;   // 20 px
+  --line-height-heading-3: 1.75rem; // 28 px
+  --font-size-body: 1rem;           // 16 px
+  --line-height-body: 1.5rem;       // 24 px
+  --font-size-label: 0.875rem;      // 14 px
+  --line-height-label: 1.25rem;     // 20 px
+  --font-size-caption: 0.875rem;    // 14 px
+  --line-height-caption: 1.25rem;   // 20 px
+
+  // Atajos `font:` (peso, tamaño/línea, familia) usados por los componentes
+  --font-heading-1: var(--font-weight-bold) var(--font-size-heading-1) /
+    var(--line-height-heading-1) var(--font-family-base);
+  --font-heading-2: var(--font-weight-bold) var(--font-size-heading-2) /
+    var(--line-height-heading-2) var(--font-family-base);
+  --font-heading-3: var(--font-weight-bold) var(--font-size-heading-3) /
+    var(--line-height-heading-3) var(--font-family-base);
+  --font-body: var(--font-weight-regular) var(--font-size-body) /
+    var(--line-height-body) var(--font-family-base);
+  --font-label: var(--font-weight-bold) var(--font-size-label) /
+    var(--line-height-label) var(--font-family-base);
+  --font-caption: var(--font-weight-regular) var(--font-size-caption) /
+    var(--line-height-caption) var(--font-family-base);
+
+  /* ================================================================
+     Colores primitivos · Paso 3
+     Escala50–900 con el tono fijo; los de estado traen solo los pasos
+     que necesitan. Nunca se usan directamente en componentes.
+     ================================================================ */
+
+  /* Principal · teal */
+  --teal-50: #f4fbfb;
+  --teal-100: #e0f4f5;
+  --teal-200: #c0eced;
+  --teal-300: #8ee0e1;
+  --teal-400: #56d5d7;
+  --teal-500: #2bc2c5;
+  --teal-600: #209b9d;
+  --teal-700: #187577;
+  --teal-800: #145657;
+  --teal-900: #113b3b;
+
+  /* Secundario · índigo */
+  --indigo-50: #f4f3fc;
+  --indigo-100: #e6e3f7;
+  --indigo-200: #cdc8ef;
+  --indigo-300: #a69ce2;
+  --indigo-400: #7768d9;
+  --indigo-500: #523dd6;
+  --indigo-600: #3521ba;
+  --indigo-700: #2d1d96;
+  --indigo-800: #251b6a;
+  --indigo-900: #1b1641;
+
+  /* Neutros */
+  --neutral-50: #f9fbfb;
+  --neutral-100: #f0f4f5;
+  --neutral-200: #e1e8ea;
+  --neutral-300: #c5d0d3;
+  --neutral-400: #9dacaf;
+  --neutral-500: #75868a;
+  --neutral-600: #596669;
+  --neutral-700: #434e51;
+  --neutral-800: #2d3739;
+  --neutral-900: #1b2123;
+
+  /* Estados */
+  --red-100: #fdeae7;
+  --red-300: #f4a69a;
+  --red-600: #b8331e;
+  --red-900: #50150b;
+  --green-100: #e7f9ee;
+  --green-300: #a0e3bc;
+  --green-600: #257e4a;
+  --green-900: #113b23;
+  --amber-100: #fef3dd;
+  --amber-400: #f7bc45;
+  --amber-700: #8e6410;
+  --amber-900: #47330a;
+
+  /* ================================================================
+     Colores semánticos · Paso3 (25 tokens, luz y oscuro)
+     light-dark(claro, oscuro): sin selectores, un valor por token.
+     Contraste verificado AA en los dos modos (Figma «03 · Contraste»).
+     ================================================================ */
+
+  --color-primary: light-dark(#187577, #8ee0e1);
+  --color-primary-hover: light-dark(#145657, #56d5d7);
+  --color-primary-pressed: light-dark(#113b3b, #2bc2c5);
+  --color-primary-container: light-dark(#e0f4f5, #113b3b);
+  --color-secondary: light-dark(#3521ba, #a69ce2);
+  --color-secondary-container: light-dark(#e6e3f7, #1b1641);
+  --color-on-primary: light-dark(#ffffff, #1b2123);
+  --color-on-secondary: light-dark(#ffffff, #1b2123);
+
+  --color-surface: light-dark(#f9fbfb, #1b2123);
+  --color-surface-container: light-dark(#ffffff, #2d3739);
+  --color-on-surface: light-dark(#1b2123, #f9fbfb);
+  --color-on-surface-variant: light-dark(#596669, #c5d0d3);
+  --color-on-surface-disabled: light-dark(#9dacaf, #75868a);
+  --color-surface-disabled: light-dark(#f0f4f5, #434e51);
+  --color-outline: light-dark(#75868a, #75868a);
+  --color-outline-variant: light-dark(#e1e8ea, #434e51);
+
+  --color-error: light-dark(#b8331e, #f4a69a);
+  --color-on-error: light-dark(#ffffff, #1b2123);
+  --color-success: light-dark(#257e4a, #a0e3bc);
+  --color-on-success: light-dark(#ffffff, #1b2123);
+  --color-warning: light-dark(#8e6410, #f7bc45);
+  --color-on-warning: light-dark(#ffffff, #1b2123);
+
+  --color-focus-ring: light-dark(#187577, #8ee0e1);
+  --color-chip-pendiente: light-dark(#8e6410, #f7bc45);
+  --color-chip-hecha: light-dark(#257e4a, #a0e3bc);
+
+  /* ================================================================
+     Espaciado · Paso5 — base4 px
+     ================================================================ */
+
+  --space-1: 0.25rem; //   4 px
+  --space-2: 0.5rem;  //   8 px
+  --space-3: 0.75rem; //  12 px
+  --space-4: 1rem;    //  16 px
+  --space-5: 1.5rem;  //  24 px
+  --space-6: 2rem;    //  32 px
+  --space-7: 3rem;    //  48 px
+  --space-8: 4rem;    //  64 px
+
+  /* Radios (misma cuadrícula que el espacio) */
+  --radius-0: 0;
+  --radius-4: 0.25rem;
+  --radius-8: 0.5rem;
+  --radius-16: 1rem;
+  --radius-full: 999px;
+
+  /* Trazo de borde */
+  --stroke-1: 1px;
+
+  /* ================================================================
+     Tamaño · Paso5
+     ================================================================ */
+
+  --size-touch: 2.75rem;         // 44 px, objetivo táctil mínimo
+  --size-content-mobile: 20.5rem; // 328 px, ancho de contenido en móvil
+
+  /* ================================================================
+     Elevación · Paso5 — cuatro niveles (0 es plano)
+     ================================================================ */
+
+  --elevation-0: none;
+  --elevation-1: 0 1px 3px #0000001f, 0 1px 2px #00000014;
+  --elevation-2: 0 4px 12px #0000001f, 0 2px 4px #00000014;
+  --elevation-3: 0 12px 32px #00000029, 0 4px 8px #0000001f;
+
+  /* ================================================================
+     Movimiento — respetado con prefers-reduced-motion
+     ================================================================ */
+
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+}

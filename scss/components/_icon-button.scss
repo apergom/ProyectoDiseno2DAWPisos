@@ -1,0 +1,51 @@
+// Components — Icono-botón (Figma: «Icono-botón», 44 × 44 con aria-label).
+// Solo icono: el nombre accesible va en el HTML con aria-label.
+
+@use "../tools/mixins" as *;
+
+.icono-boton {
+  --icono-boton-fg: var(--color-on-surface);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.75rem; // 44 px, objetivo táctil
+  min-block-size: 2.75rem;
+  padding: var(--space-2);
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--icono-boton-fg);
+  cursor: pointer;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color var(--duration-fast) ease;
+  }
+
+  &:hover {
+    background-color: color-mix(in oklch, var(--color-on-surface), transparent 92%);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:active {
+    scale: 0.95;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--relleno {
+    --icono-boton-fg: var(--color-on-primary);
+    background-color: var(--color-primary);
+
+    &:hover {
+      background-color: color-mix(in oklch, var(--color-primary), black 12%);
+    }
+  }
+}

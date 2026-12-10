@@ -6,8 +6,13 @@
 // progress, task-card, chip, badge, header, tab-bar, sidebar, calendar,
 // avatar, alert, dialog, snackbar.
 
-// Se añaden con @use a medida que se construyen:
-// @use "button"; @use "icon-button"; @use "field"; @use "chip";
+// Construidos hasta ahora:
+@use "button";
+@use "icon-button";
+@use "field";
+@use "chip";
+
+// Pendientes:
 // @use "task-card"; @use "progress"; @use "header"; @use "tab-bar";
 // @use "sidebar"; @use "calendar"; @use "avatar"; @use "alert";
-// @use "dialog"; @use "snackbar"; @use "form";
+// @use "dialog"; @use "snackbar"; @use "form"; @use "link";
