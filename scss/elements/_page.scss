@@ -1,0 +1,17 @@
+// Elements — estilo base de cada etiqueta. Solo selectores de etiqueta.
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font: var(--font-body);
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}

@@ -1,0 +1,13 @@
+// Components — índice. Un componente, un fichero, y aquí se cargan todos
+// en orden alfabético. Los tokens de cada uno están en el suyo.
+//
+// Los previstos salen del inventario de Figma (Órbita 2):
+// button, icon-button, link, field, select, radio-row, checkbox,
+// progress, task-card, chip, badge, header, tab-bar, sidebar, calendar,
+// avatar, alert, dialog, snackbar.
+
+// Se añaden con @use a medida que se construyen:
+// @use "button"; @use "icon-button"; @use "field"; @use "chip";
+// @use "task-card"; @use "progress"; @use "header"; @use "tab-bar";
+// @use "sidebar"; @use "calendar"; @use "avatar"; @use "alert";
+// @use "dialog"; @use "snackbar"; @use "form";

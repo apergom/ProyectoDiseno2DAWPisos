@@ -1,0 +1,19 @@
+// Elements — enlaces. El color es el del sistema y el foco visible
+// es el anillo del mixin. El subrayado distingue el enlace del texto
+// sin depener solo del color.
+
+@use "../tools/mixins" as *;
+
+a {
+  color: var(--color-primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
