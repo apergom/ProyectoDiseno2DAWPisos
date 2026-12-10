@@ -1,0 +1,89 @@
+@use "../tools/mixins" as *;
+@use "../settings/breakpoints" as *;
+
+.navegacion {
+  padding-block-end: env(safe-area-inset-bottom);
+  border-block-start: var(--stroke-1) solid var(--color-outline-variant);
+  background-color: var(--color-surface-container);
+
+  &__lista {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__elemento {
+    display: flex;
+    flex: 1;
+  }
+
+  &__enlace {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-2);
+    color: var(--color-on-surface-variant);
+    font: var(--font-caption);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-on-surface);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &[aria-current="page"] {
+      color: var(--color-primary);
+      font-weight: var(--font-weight-bold);
+    }
+  }
+
+  // La barra fija (móvil) y la barra lateral (escritorio) son colocación,
+  // no otro componente: por eso vive en un modificador.
+  &--fija {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 10;
+
+    @include from($bp-lg) {
+      inset-block: 0;
+      inset-inline-end: auto;
+      inline-size: var(--size-sidebar);
+      padding-block: var(--space-5);
+      border-block-start: none;
+      border-inline-end: var(--stroke-1) solid var(--color-outline-variant);
+
+      .navegacion__lista {
+        flex-direction: column;
+        gap: var(--space-1);
+      }
+
+      .navegacion__elemento {
+        flex: none;
+      }
+
+      .navegacion__enlace {
+        flex-direction: row;
+        gap: var(--space-3);
+        padding-inline: var(--space-3);
+        border-radius: var(--radius-8);
+        font: var(--font-label);
+
+        &:hover {
+          background-color: var(--color-surface-disabled);
+        }
+
+        &[aria-current="page"] {
+          background-color: var(--color-primary-container);
+          color: var(--color-on-primary-container);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+@use "../tools/mixins" as *;
+
+.enlace {
+  color: var(--color-primary);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:visited {
+    color: var(--color-secondary);
+  }
+}

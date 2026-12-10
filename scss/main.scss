@@ -18,6 +18,7 @@
   @include meta.load-css("elements/page");
   @include meta.load-css("elements/headings");
   @include meta.load-css("elements/links");
+  @include meta.load-css("elements/forms");
 }
 
 @layer objects {
@@ -33,4 +34,6 @@
 
 @layer utilities {
   @include meta.load-css("utilities/visually-hidden");
+  @include meta.load-css("utilities/muestra");
+  @include meta.load-css("utilities/nota");
 }

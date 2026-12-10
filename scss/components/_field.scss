@@ -38,7 +38,7 @@
     // El aviso solo aparece tras tocar el campo, no al cargar
     &:user-invalid {
       border-color: var(--color-error);
-      box-shadow: inset 0 0 0 1px var(--color-error);
+      box-shadow: inset 0 0 0 var(--stroke-1) var(--color-error);
     }
   }
 

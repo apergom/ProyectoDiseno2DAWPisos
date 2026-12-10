@@ -11,6 +11,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
+  inline-size: fit-content;
   min-block-size: 3rem; // 48 px
   padding: var(--space-2) var(--space-5);
   border: var(--stroke-2) solid var(--boton-border);
@@ -73,10 +74,10 @@
 
   &--secundario {
     --boton-bg: transparent;
-    --boton-fg: var(--color-primary);
-    --boton-border: var(--color-primary);
-    --boton-hover: var(--color-primary-container);
-    --boton-pressed: var(--color-primary-container);
+    --boton-fg: var(--color-on-surface);
+    --boton-border: var(--color-outline);
+    --boton-hover: var(--color-surface-disabled);
+    --boton-pressed: var(--color-surface-disabled);
   }
 
   &--ancho {

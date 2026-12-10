@@ -1,0 +1,55 @@
+@use "../tools/mixins" as *;
+
+.tarjeta {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--stroke-1) solid var(--color-outline-variant);
+  border-radius: var(--radius-16);
+  background-color: var(--color-surface-container);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: box-shadow var(--duration-fast) ease;
+  }
+
+  &:hover {
+    box-shadow: var(--elevation-1);
+  }
+
+  &__cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-inline-size: 0;
+  }
+
+  &__titulo {
+    margin: 0;
+    font: var(--font-heading-3);
+    color: var(--color-on-surface);
+  }
+
+  &__meta {
+    margin: 0;
+    font: var(--font-caption);
+    color: var(--color-on-surface-variant);
+  }
+
+  &--hecha {
+    .tarjeta__titulo {
+      text-decoration: line-through;
+    }
+  }
+
+  @container (width >= 24rem) {
+    &__cuerpo {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+  }
+}

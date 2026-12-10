@@ -1,0 +1,19 @@
+.aviso {
+  --aviso-acento: var(--color-primary);
+
+  margin: 0;
+  padding: var(--space-4);
+  border-inline-start: var(--space-1) solid var(--aviso-acento);
+  border-radius: var(--radius-8);
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface);
+  font: var(--font-body);
+
+  &--exito {
+    --aviso-acento: var(--color-success);
+  }
+
+  &--error {
+    --aviso-acento: var(--color-error);
+  }
+}

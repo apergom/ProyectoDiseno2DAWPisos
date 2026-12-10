@@ -6,6 +6,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
+  inline-size: fit-content;
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-full);
   background-color: var(--chip-bg);
@@ -25,13 +26,13 @@
   &--pendiente {
     --chip-bg: var(--color-warning);
     --chip-fg: var(--color-on-warning);
-    --chip-icono: url("../img/iconos/circulo.svg");
+    --chip-icono: url("../img/iconos/reloj.svg");
   }
 
   &--curso {
     --chip-bg: var(--color-secondary);
     --chip-fg: var(--color-on-secondary);
-    --chip-icono: url("../img/iconos/reloj.svg");
+    --chip-icono: url("../img/iconos/circulo.svg");
   }
 
   &--hecha {

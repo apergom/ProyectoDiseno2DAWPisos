@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Componentes del sistema Planificador con todas sus variantes y estados, en modo claro y oscuro.">
+  <title>Componentes · Planificador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<main class="container stack stack--amplia">
+  <header class="stack">
+    <h1>Componentes</h1>
+    <p>Todas las piezas del sistema, con sus variantes y estados, en los dos modos. Pasa el ratón o recorre la página con el tabulador para ver hover y foco; en los campos, escribe algo y bórralo para ver el error.</p>
+  </header>
+
+  <section class="muestra muestra--claro stack stack--amplia" aria-labelledby="claro-t">
+    <h2 id="claro-t">Modo claro</h2>
+
+    <section class="stack" aria-labelledby="boton-claro-t">
+      <h3 id="boton-claro-t">Botón</h3>
+      <ul class="grid" role="list">
+        <li class="stack"><p class="nota">Primario · Normal</p><button class="boton" type="button">Guardar tarea</button></li>
+        <li class="stack"><p class="nota">Primario · Hover</p><button class="boton" type="button">Guardar tarea</button></li>
+        <li class="stack"><p class="nota">Primario · Foco</p><button class="boton" type="button">Guardar tarea</button></li>
+        <li class="stack"><p class="nota">Primario · Pulsado</p><button class="boton" type="button">Guardar tarea</button></li>
+        <li class="stack"><p class="nota">Primario · Desactivado</p><button class="boton" type="button" disabled>Guardar tarea</button></li>
+        <li class="stack"><p class="nota">Primario · Carga</p><button class="boton" type="button" aria-busy="true">Guardando</button></li>
+        <li class="stack"><p class="nota">Secundario · Normal</p><button class="boton boton--secundario" type="button">Cancelar</button></li>
+        <li class="stack"><p class="nota">Secundario · Hover</p><button class="boton boton--secundario" type="button">Cancelar</button></li>
+        <li class="stack"><p class="nota">Secundario · Foco</p><button class="boton boton--secundario" type="button">Cancelar</button></li>
+        <li class="stack"><p class="nota">Secundario · Pulsado</p><button class="boton boton--secundario" type="button">Cancelar</button></li>
+        <li class="stack"><p class="nota">Secundario · Desactivado</p><button class="boton boton--secundario" type="button" disabled>Cancelar</button></li>
+        <li class="stack"><p class="nota">Ancho completo</p><button class="boton boton--ancho" type="button">Marcar como hecha</button></li>
+        <li class="stack"><p class="nota">Inline</p><button class="boton boton--inline" type="button">Guardar</button></li>
+        <li class="stack"><p class="nota">Como enlace</p><a class="boton" href="#boton-claro-t">Ver detalle</a></li>
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="iconoboton-claro-t">
+      <h3 id="iconoboton-claro-t">Icono-botón</h3>
+      <ul class="grid" role="list">
+        <li class="stack"><p class="nota">Normal</p><button class="icono-boton" type="button" aria-label="Más opciones"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></li>
+        <li class="stack"><p class="nota">Hover</p><button class="icono-boton" type="button" aria-label="Más opciones"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></li>
+        <li class="stack"><p class="nota">Foco</p><button class="icono-boton" type="button" aria-label="Más opciones"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></li>
+        <li class="stack"><p class="nota">Pulsado</p><button class="icono-boton" type="button" aria-label="Más opciones"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></li>
+        <li class="stack"><p class="nota">Desactivado</p><button class="icono-boton" type="button" aria-label="Más opciones" disabled><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></li>
+        <li class="stack"><p class="nota">Relleno</p><button class="icono-boton icono-boton--relleno" type="button" aria-label="Añadir"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></li>
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="enlace-claro-t">
+      <h3 id="enlace-claro-t">Enlace</h3>
+      <ul class="grid" role="list">
+        <li class="stack"><p class="nota">Normal</p><a class="enlace" href="#enlace-claro-t">Ver detalle</a></li>
+        <li class="stack"><p class="nota">Hover (pasa el ratón)</p><a class="enlace" href="#enlace-claro-t">Ver detalle</a></li>
+        <li class="stack"><p class="nota">Foco (tabulador)</p><a class="enlace" href="#enlace-claro-t">Ver detalle</a></li>
+        <li class="stack"><p class="nota">Visitado</p><a class="enlace" href="#enlace-claro-t">Ver detalle</a></li>
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="casilla-claro-t">
+      <h3 id="casilla-claro-t">Casilla</h3>
+      <ul class="grid" role="list">
+        <li class="stack"><label class="nota"><input class="casilla" type="checkbox">Sin marcar</label></li>
+        <li class="stack"><label class="nota"><input class="casilla" type="checkbox" checked>Marcada</label></li>
+        <li class="stack"><label class="nota"><input class="casilla" type="checkbox">Foco (tabulador)</label></li>
+        <li class="stack"><label class="nota"><input class="casilla" type="checkbox" disabled>Desactivada</label></li>
+        <li class="stack"><p class="nota">Con etiqueta</p><figure class="campo campo--casilla"><input class="casilla" type="checkbox" id="check-claro"><label class="campo__etiqueta" for="check-claro">Añadir a la semana</label></figure></li>
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="chip-claro-t">
+      <h3 id="chip-claro-t">Chip</h3>
+      <ul class="grid" role="list">
+        <li class="stack"><p class="nota">Pendiente</p><p class="chip chip--pendiente">Pendiente</p></li>
+        <li class="stack"><p class="nota">En curso</p><p class="chip chip--curso">En curso</p></li>
+        <li class="stack"><p class="nota">Hecha</p><p class="chip chip--hecha">Hecha</p></li>
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="campo-claro-t">
+      <h3 id="campo-claro-t">Campo</h3>
+      <ul class="grid" role="list">
+        <li class="stack"><p class="nota">Normal</p><figure class="campo"><label class="campo__etiqueta" for="titulo-claro">Título</label><input class="campo__control" type="text" id="titulo-claro" placeholder="p. ej., Fregar los platos" aria-describedby="titulo-claro-ayuda"><p class="campo__ayuda" id="titulo-claro-ayuda">Nombre corto de la tarea.</p></figure></li>
+        <li class="stack"><p class="nota">Foco (tabulador)</p><figure class="campo"><label class="campo__etiqueta" for="titulo-claro-foco">Título</label><input class="campo__control" type="text" id="titulo-claro-foco" placeholder="p. ej., Fregar los platos" aria-describedby="titulo-claro-foco-ayuda"><p class="campo__ayuda" id="titulo-claro-foco-ayuda">Nombre corto de la tarea.</p></figure></li>
+        <li class="stack"><p class="nota">Error (escribe y bórralo)</p><figure class="campo"><label class="campo__etiqueta" for="titulo-claro-error">Título</label><input class="campo__control" type="text" id="titulo-claro-error" required aria-describedby="titulo-claro-error-ayuda titulo-claro-error-msg"><p class="campo__ayuda" id="titulo-claro-error-ayuda">Nombre corto de la tarea.</p><p class="campo__error" id="titulo-claro-error-msg">Escribe un título para guardar la tarea.</p></figure></li>
+        <li class="stack"><p class="nota">Desactivado</p><figure class="campo"><label class="campo__etiqueta" for="titulo-claro-off">Título</label><input class="campo__control" type="text" id="titulo-claro-off" value="Fregar los platos" disabled aria-describedby="titulo-claro-off-ayuda"><p class="campo__ayuda" id="titulo-claro-off-ayuda">Nombre corto de la tarea.</p></figure></li>
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="desplegable-claro-t">
+      <h3 id="desplegable-claro-t">Desplegable</h3>
+      <ul class="grid" role="list">
+        <li class="stack"><p class="nota">Normal</p><figure class="desplegable"><label class="desplegable__etiqueta" for="categoria-claro">Categoría</label><select class="desplegable__control" id="categoria-claro" aria-describedby="categoria-claro-msg"><option value="">Elige una categoría</option><option>Cocina</option><option>Baño</option><option>Compras</option><option>Salón</option></select><p class="desplegable__error" id="categoria-claro-msg">Elige una categoría para agrupar la tarea.</p></figure></li>
+        <li class="stack"><p class="nota">Error (abre y cierra sin elegir)</p><figure class="desplegable"><label class="desplegable__etiqueta" for="categoria-claro-error">Categoría</label><select class="desplegable__control" id="categoria-claro-error" required aria-describedby="categoria-claro-error-msg"><option value="">Elige una categoría</option><option>Cocina</option><option>Baño</option><option>Compras</option><option>Salón</option></select><p class="desplegable__error" id="categoria-claro-error-msg">Elige una categoría para agrupar la tarea.</p></figure></li>
+        <li class="stack"><p class="nota">Desactivado</p><figure class="desplegable"><label class="desplegable__etiqueta" for="categoria-claro-off">Categoría</label><select class="desplegable__control" id="categoria-claro-off" disabled><option>Cocina</option></select></figure></li>
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="filaopcion-claro-t">
+      <h3 id="filaopcion-claro-t">Fila de opción</h3>
+      <p class="nota">Sin marcar, marcada y foco: recorre las opciones con el tabulador.</p>
+      <fieldset>
+        <legend>Repetir</legend>
+        <label class="fila-opcion"><input class="fila-opcion__control" type="radio" name="repetir-claro" checked>Cada semana</label>
+        <label class="fila-opcion"><input class="fila-opcion__control" type="radio" name="repetir-claro">Cada quincena</label>
+        <label class="fila-opcion"><input class="fila-opcion__control" type="radio" name="repetir-claro">Una vez</label>
+      </fieldset>
+    </section>
+
+    <section class="stack" aria-labelledby="progreso-claro-t">
+      <h3 id="progreso-claro-t">Progreso</h3>
+      <label class="nota" for="prog-claro-1">Vacía</label>
+      <progress class="progreso" id="prog-claro-1" max="4" value="0" aria-label="0 de 4 completadas">0 de 4</progress>
+      <label class="nota" for="prog-claro-2">Parcial</label>
+      <progress class="progreso" id="prog-claro-2" max="4" value="2" aria-label="2 de 4 completadas">2 de 4</progress>
+      <label class="nota" for="prog-claro-3">Completa</label>
+      <progress class="progreso progreso--completa" id="prog-claro-3" max="4" value="4" aria-label="4 de 4 completadas">4 de 4</progress>
+    </section>
+
+    <section class="stack" aria-labelledby="icono-claro-t">
+      <h3 id="icono-claro-t">Icono y avatar</h3>
+      <ul class="grid" role="list">
+        <li class="stack"><p class="nota">Volver</p><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></li>
+        <li class="stack"><p class="nota">Añadir</p><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></li>
+        <li class="stack"><p class="nota">Más acciones</p><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></li>
+        <li class="stack"><p class="nota">Calendario</p><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></li>
+        <li class="stack"><p class="nota">Grupo</p><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></li>
+        <li class="stack"><p class="nota">Avatar</p><p class="avatar">CM</p></li>
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="tarjeta-claro-t">
+      <h3 id="tarjeta-claro-t">Tarjeta</h3>
+      <ul class="grid" role="list">
+        <li class="stack"><p class="nota">Normal</p><article class="tarjeta"><input class="casilla" type="checkbox" aria-labelledby="tarjeta-claro-1-t"><header class="tarjeta__cuerpo"><h4 class="tarjeta__titulo" id="tarjeta-claro-1-t">Fregar los platos</h4><p class="tarjeta__meta">Carlos M. · Hoy 18:00</p></header><button class="icono-boton" type="button" aria-label="Más opciones"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></article></li>
+        <li class="stack"><p class="nota">Hecha</p><article class="tarjeta tarjeta--hecha"><input class="casilla" type="checkbox" checked aria-labelledby="tarjeta-claro-2-t"><header class="tarjeta__cuerpo"><h4 class="tarjeta__titulo" id="tarjeta-claro-2-t">Comprar detergente</h4><p class="tarjeta__meta">Lucía R. · Hoy 22:00</p></header><button class="icono-boton" type="button" aria-label="Más opciones"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></article></li>
+      </ul>
+      <p class="nota">Normal · ancho (container query ≥ 24 rem): los metadatos pasan a la derecha.</p>
+      <article class="tarjeta"><input class="casilla" type="checkbox" aria-labelledby="tarjeta-claro-3-t"><header class="tarjeta__cuerpo"><h4 class="tarjeta__titulo" id="tarjeta-claro-3-t">Reponer toallas</h4><p class="tarjeta__meta">María S. · Mañana 10:00</p></header><button class="icono-boton" type="button" aria-label="Más opciones"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></article>
+    </section>
+
+    <section class="stack" aria-labelledby="cabecera-claro-t">
+      <h3 id="cabecera-claro-t">Cabecera</h3>
+      <p class="nota">Se queda fija al desplazar la pantalla.</p>
+      <header class="cabecera"><h4 class="cabecera__titulo">Piso Calle Mayor</h4></header>
+    </section>
+
+    <section class="stack" aria-labelledby="navegacion-claro-t">
+      <h3 id="navegacion-claro-t">Navegación</h3>
+      <p class="nota">Destino activo con negrita y color primary, nunca solo color.</p>
+      <nav class="navegacion" aria-label="Principal">
+        <ul class="navegacion__lista" role="list">
+          <li class="navegacion__elemento"><a class="navegacion__enlace" href="#navegacion-claro-t" aria-current="page"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>Tareas</a></li>
+          <li class="navegacion__elemento"><a class="navegacion__enlace" href="#navegacion-claro-t"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Calendario</a></li>
+          <li class="navegacion__elemento"><a class="navegacion__enlace" href="#navegacion-claro-t"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Chat</a></li>
+          <li class="navegacion__elemento"><a class="navegacion__enlace" href="#navegacion-claro-t"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Grupo</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <section class="stack" aria-labelledby="calendario-claro-t">
+      <h3 id="calendario-claro-t">Calendario</h3>
+      <ul class="cluster" role="list">
+        <li class="stack"><p class="nota">Semana del 13 al 19</p><section class="calendario" aria-label="Semana del 13 al 19"><ol class="calendario__dias-semana" role="list"><li class="calendario__dia-semana"><abbr title="Lunes">L</abbr></li><li class="calendario__dia-semana"><abbr title="Martes">M</abbr></li><li class="calendario__dia-semana"><abbr title="Miércoles">X</abbr></li><li class="calendario__dia-semana"><abbr title="Jueves">J</abbr></li><li class="calendario__dia-semana"><abbr title="Viernes">V</abbr></li><li class="calendario__dia-semana"><abbr title="Sábado">S</abbr></li><li class="calendario__dia-semana"><abbr title="Domingo">D</abbr></li></ol><ol class="calendario__dias" role="list"><li><button class="calendario__celda" type="button">13</button></li><li><button class="calendario__celda" type="button">14</button></li><li><button class="calendario__celda calendario__celda--hoy" type="button" aria-current="date"><small class="calendario__etiqueta">Hoy</small>15</button></li><li><button class="calendario__celda calendario__celda--tareas" type="button" aria-label="16, con tareas">16</button></li><li><button class="calendario__celda" type="button">17</button></li><li><button class="calendario__celda" type="button">18</button></li><li><button class="calendario__celda" type="button">19</button></li></ol></section></li>
+        <li class="stack"><p class="nota">Hoy</p><button class="calendario__celda calendario__celda--hoy" type="button" aria-current="date"><small class="calendario__etiqueta">Hoy</small>15</button></li>
+        <li class="stack"><p class="nota">Seleccionado</p><button class="calendario__celda calendario__celda--seleccionado" type="button">17</button></li>
+        <li class="stack"><p class="nota">Con tareas</p><button class="calendario__celda calendario__celda--tareas" type="button" aria-label="16, con tareas">16</button></li>
+        <li class="stack"><p class="nota">Fuera de mes</p><button class="calendario__celda calendario__celda--fuera" type="button" disabled>20</button></li>
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="aviso-claro-t">
+      <h3 id="aviso-claro-t">Aviso</h3>
+      <p class="nota">Informativo · role=status</p>
+      <p class="aviso" role="status"><strong>Recuerda.</strong> La limpieza del baño queda para el sábado.</p>
+      <p class="nota">Éxito · role=status</p>
+      <p class="aviso aviso--exito" role="status"><strong>Tarea creada.</strong> «Reponer toallas» se ha añadido a la semana del 13 al 19.</p>
+      <p class="nota">Error · role=alert</p>
+      <p class="aviso aviso--error" role="alert"><strong>No se ha podido guardar.</strong> Comprueba tu conexión e inténtalo de nuevo.</p>
+    </section>
+
+    <section class="stack" aria-labelledby="dialogo-claro-t">
+      <h3 id="dialogo-claro-t">Diálogo</h3>
+      <p class="nota">Se abre con el botón; Escape o sus botones lo cierran.</p>
+      <p><button class="boton" type="button" id="abrir-dialogo-claro">Marcar como hecha</button></p>
+      <dialog class="dialogo" id="dialogo-claro" aria-labelledby="dialogo-claro-titulo">
+        <h4 id="dialogo-claro-titulo">¿Marcar la tarea como hecha?</h4>
+        <p>«Fregar los platos» quedará en el historial de la semana del 13 al 19.</p>
+        <form class="dialogo__acciones" method="dialog">
+          <button class="boton boton--secundario" type="submit">Ahora no</button>
+          <button class="boton" type="submit">Marcar como hecha</button>
+        </form>
+      </dialog>
+    </section>
+  </section>
+
+  <section class="muestra muestra--oscuro stack stack--amplia" aria-labelledby="oscuro-t">
+    <h2 id="oscuro-t">Modo oscuro</h2>
+
+    <section class="stack" aria-labelledby="boton-oscuro-t">
+      <h3 id="boton-oscuro-t">Botón</h3>
+      <ul class="grid" role="list">
+        <li class="stack"><p class="nota">Primario · Normal</p><button class="boton" type="button">Guardar tarea</button></li>
+        <li class="stack"><p class="nota">Primario · Hover</p><button class="boton" type="button">Guardar tarea</button></li>
+        <li class="stack"><p class="nota">Primario · Foco</p><button class="boton" type="button">Guardar tarea</button></li>
+        <li class="stack"><p class="nota">Primario · Pulsado</p><button class="boton" type="button">Guardar tarea</button></li>
+        <li class="stack"><p class="nota">Primario · Desactivado</p><button class="boton" type="button" disabled>Guardar tarea</button></li>
+        <li class="stack"><p class="nota">Primario · Carga</p><button class="boton" type="button" aria-busy="true">Guardando</button></li>
+        <li class="stack"><p class="nota">Secundario · Normal</p><button class="boton boton--secundario" type="button">Cancelar</button></li>
+        <li class="stack"><p class="nota">Secundario · Hover</p><button class="boton boton--secundario" type="button">Cancelar</button></li>
+        <li class="stack"><p class="nota">Secundario · Foco</p><button class="boton boton--secundario" type="button">Cancelar</button></li>
+        <li class="stack"><p class="nota">Secundario · Pulsado</p><button class="boton boton--secundario" type="button">Cancelar</button></li>
+        <li class="stack"><p class="nota">Secundario · Desactivado</p><button class="boton boton--secundario" type="button" disabled>Cancelar</button></li>
+        <li class="stack"><p class="nota">Ancho completo</p><button class="boton boton--ancho" type="button">Marcar como hecha</button></li>
+        <li class="stack"><p class="nota">Inline</p><button class="boton boton--inline" type="button">Guardar</button></li>
+        <li class="stack"><p class="nota">Como enlace</p><a class="boton" href="#boton-oscuro-t">Ver detalle</a></li>
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="iconoboton-oscuro-t">
+      <h3 id="iconoboton-oscuro-t">Icono-botón</h3>
+      <ul class="grid" role="list">
+        <li class="stack"><p class="nota">Normal</p><button class="icono-boton" type="button" aria-label="Más opciones"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></li>
+        <li class="stack"><p class="nota">Hover</p><button class="icono-boton" type="button" aria-label="Más opciones"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></li>
+        <li class="stack"><p class="nota">Foco</p><button class="icono-boton" type="button" aria-label="Más opciones"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></li>
+        <li class="stack"><p class="nota">Pulsado</p><button class="icono-boton" type="button" aria-label="Más opciones"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></li>
+        <li class="stack"><p class="nota">Desactivado</p><button class="icono-boton" type="button" aria-label="Más opciones" disabled><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></li>
+        <li class="stack"><p class="nota">Relleno</p><button class="icono-boton icono-boton--relleno" type="button" aria-label="Añadir"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></li>
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="enlace-oscuro-t">
+      <h3 id="enlace-oscuro-t">Enlace</h3>
+      <ul class="grid" role="list">
+        <li class="stack"><p class="nota">Normal</p><a class="enlace" href="#enlace-oscuro-t">Ver detalle</a></li>
+        <li class="stack"><p class="nota">Hover (pasa el ratón)</p><a class="enlace" href="#enlace-oscuro-t">Ver detalle</a></li>
+        <li class="stack"><p class="nota">Foco (tabulador)</p><a class="enlace" href="#enlace-oscuro-t">Ver detalle</a></li>
+        <li class="stack"><p class="nota">Visitado</p><a class="enlace" href="#enlace-oscuro-t">Ver detalle</a></li>
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="casilla-oscuro-t">
+      <h3 id="casilla-oscuro-t">Casilla</h3>
+      <ul class="grid" role="list">
+        <li class="stack"><label class="nota"><input class="casilla" type="checkbox">Sin marcar</label></li>
+        <li class="stack"><label class="nota"><input class="casilla" type="checkbox" checked>Marcada</label></li>
+        <li class="stack"><label class="nota"><input class="casilla" type="checkbox">Foco (tabulador)</label></li>
+        <li class="stack"><label class="nota"><input class="casilla" type="checkbox" disabled>Desactivada</label></li>
+        <li class="stack"><p class="nota">Con etiqueta</p><figure class="campo campo--casilla"><input class="casilla" type="checkbox" id="check-oscuro"><label class="campo__etiqueta" for="check-oscuro">Añadir a la semana</label></figure></li>
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="chip-oscuro-t">
+      <h3 id="chip-oscuro-t">Chip</h3>
+      <ul class="grid" role="list">
+        <li class="stack"><p class="nota">Pendiente</p><p class="chip chip--pendiente">Pendiente</p></li>
+        <li class="stack"><p class="nota">En curso</p><p class="chip chip--curso">En curso</p></li>
+        <li class="stack"><p class="nota">Hecha</p><p class="chip chip--hecha">Hecha</p></li>
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="campo-oscuro-t">
+      <h3 id="campo-oscuro-t">Campo</h3>
+      <ul class="grid" role="list">
+        <li class="stack"><p class="nota">Normal</p><figure class="campo"><label class="campo__etiqueta" for="titulo-oscuro">Título</label><input class="campo__control" type="text" id="titulo-oscuro" placeholder="p. ej., Fregar los platos" aria-describedby="titulo-oscuro-ayuda"><p class="campo__ayuda" id="titulo-oscuro-ayuda">Nombre corto de la tarea.</p></figure></li>
+        <li class="stack"><p class="nota">Foco (tabulador)</p><figure class="campo"><label class="campo__etiqueta" for="titulo-oscuro-foco">Título</label><input class="campo__control" type="text" id="titulo-oscuro-foco" placeholder="p. ej., Fregar los platos" aria-describedby="titulo-oscuro-foco-ayuda"><p class="campo__ayuda" id="titulo-oscuro-foco-ayuda">Nombre corto de la tarea.</p></figure></li>
+        <li class="stack"><p class="nota">Error (escribe y bórralo)</p><figure class="campo"><label class="campo__etiqueta" for="titulo-oscuro-error">Título</label><input class="campo__control" type="text" id="titulo-oscuro-error" required aria-describedby="titulo-oscuro-error-ayuda titulo-oscuro-error-msg"><p class="campo__ayuda" id="titulo-oscuro-error-ayuda">Nombre corto de la tarea.</p><p class="campo__error" id="titulo-oscuro-error-msg">Escribe un título para guardar la tarea.</p></figure></li>
+        <li class="stack"><p class="nota">Desactivado</p><figure class="campo"><label class="campo__etiqueta" for="titulo-oscuro-off">Título</label><input class="campo__control" type="text" id="titulo-oscuro-off" value="Fregar los platos" disabled aria-describedby="titulo-oscuro-off-ayuda"><p class="campo__ayuda" id="titulo-oscuro-off-ayuda">Nombre corto de la tarea.</p></figure></li>
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="desplegable-oscuro-t">
+      <h3 id="desplegable-oscuro-t">Desplegable</h3>
+      <ul class="grid" role="list">
+        <li class="stack"><p class="nota">Normal</p><figure class="desplegable"><label class="desplegable__etiqueta" for="categoria-oscuro">Categoría</label><select class="desplegable__control" id="categoria-oscuro" aria-describedby="categoria-oscuro-msg"><option value="">Elige una categoría</option><option>Cocina</option><option>Baño</option><option>Compras</option><option>Salón</option></select><p class="desplegable__error" id="categoria-oscuro-msg">Elige una categoría para agrupar la tarea.</p></figure></li>
+        <li class="stack"><p class="nota">Error (abre y cierra sin elegir)</p><figure class="desplegable"><label class="desplegable__etiqueta" for="categoria-oscuro-error">Categoría</label><select class="desplegable__control" id="categoria-oscuro-error" required aria-describedby="categoria-oscuro-error-msg"><option value="">Elige una categoría</option><option>Cocina</option><option>Baño</option><option>Compras</option><option>Salón</option></select><p class="desplegable__error" id="categoria-oscuro-error-msg">Elige una categoría para agrupar la tarea.</p></figure></li>
+        <li class="stack"><p class="nota">Desactivado</p><figure class="desplegable"><label class="desplegable__etiqueta" for="categoria-oscuro-off">Categoría</label><select class="desplegable__control" id="categoria-oscuro-off" disabled><option>Cocina</option></select></figure></li>
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="filaopcion-oscuro-t">
+      <h3 id="filaopcion-oscuro-t">Fila de opción</h3>
+      <p class="nota">Sin marcar, marcada y foco: recorre las opciones con el tabulador.</p>
+      <fieldset>
+        <legend>Repetir</legend>
+        <label class="fila-opcion"><input class="fila-opcion__control" type="radio" name="repetir-oscuro" checked>Cada semana</label>
+        <label class="fila-opcion"><input class="fila-opcion__control" type="radio" name="repetir-oscuro">Cada quincena</label>
+        <label class="fila-opcion"><input class="fila-opcion__control" type="radio" name="repetir-oscuro">Una vez</label>
+      </fieldset>
+    </section>
+
+    <section class="stack" aria-labelledby="progreso-oscuro-t">
+      <h3 id="progreso-oscuro-t">Progreso</h3>
+      <label class="nota" for="prog-oscuro-1">Vacía</label>
+      <progress class="progreso" id="prog-oscuro-1" max="4" value="0" aria-label="0 de 4 completadas">0 de 4</progress>
+      <label class="nota" for="prog-oscuro-2">Parcial</label>
+      <progress class="progreso" id="prog-oscuro-2" max="4" value="2" aria-label="2 de 4 completadas">2 de 4</progress>
+      <label class="nota" for="prog-oscuro-3">Completa</label>
+      <progress class="progreso progreso--completa" id="prog-oscuro-3" max="4" value="4" aria-label="4 de 4 completadas">4 de 4</progress>
+    </section>
+
+    <section class="stack" aria-labelledby="icono-oscuro-t">
+      <h3 id="icono-oscuro-t">Icono y avatar</h3>
+      <ul class="grid" role="list">
+        <li class="stack"><p class="nota">Volver</p><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></li>
+        <li class="stack"><p class="nota">Añadir</p><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></li>
+        <li class="stack"><p class="nota">Más acciones</p><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></li>
+        <li class="stack"><p class="nota">Calendario</p><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></li>
+        <li class="stack"><p class="nota">Grupo</p><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></li>
+        <li class="stack"><p class="nota">Avatar</p><p class="avatar">CM</p></li>
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="tarjeta-oscuro-t">
+      <h3 id="tarjeta-oscuro-t">Tarjeta</h3>
+      <ul class="grid" role="list">
+        <li class="stack"><p class="nota">Normal</p><article class="tarjeta"><input class="casilla" type="checkbox" aria-labelledby="tarjeta-oscuro-1-t"><header class="tarjeta__cuerpo"><h4 class="tarjeta__titulo" id="tarjeta-oscuro-1-t">Fregar los platos</h4><p class="tarjeta__meta">Carlos M. · Hoy 18:00</p></header><button class="icono-boton" type="button" aria-label="Más opciones"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></article></li>
+        <li class="stack"><p class="nota">Hecha</p><article class="tarjeta tarjeta--hecha"><input class="casilla" type="checkbox" checked aria-labelledby="tarjeta-oscuro-2-t"><header class="tarjeta__cuerpo"><h4 class="tarjeta__titulo" id="tarjeta-oscuro-2-t">Comprar detergente</h4><p class="tarjeta__meta">Lucía R. · Hoy 22:00</p></header><button class="icono-boton" type="button" aria-label="Más opciones"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></article></li>
+      </ul>
+      <p class="nota">Normal · ancho (container query ≥ 24 rem): los metadatos pasan a la derecha.</p>
+      <article class="tarjeta"><input class="casilla" type="checkbox" aria-labelledby="tarjeta-oscuro-3-t"><header class="tarjeta__cuerpo"><h4 class="tarjeta__titulo" id="tarjeta-oscuro-3-t">Reponer toallas</h4><p class="tarjeta__meta">María S. · Mañana 10:00</p></header><button class="icono-boton" type="button" aria-label="Más opciones"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></article>
+    </section>
+
+    <section class="stack" aria-labelledby="cabecera-oscuro-t">
+      <h3 id="cabecera-oscuro-t">Cabecera</h3>
+      <p class="nota">Se queda fija al desplazar la pantalla.</p>
+      <header class="cabecera"><h4 class="cabecera__titulo">Piso Calle Mayor</h4></header>
+    </section>
+
+    <section class="stack" aria-labelledby="navegacion-oscuro-t">
+      <h3 id="navegacion-oscuro-t">Navegación</h3>
+      <p class="nota">Destino activo con negrita y color primary, nunca solo color.</p>
+      <nav class="navegacion" aria-label="Principal">
+        <ul class="navegacion__lista" role="list">
+          <li class="navegacion__elemento"><a class="navegacion__enlace" href="#navegacion-oscuro-t" aria-current="page"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>Tareas</a></li>
+          <li class="navegacion__elemento"><a class="navegacion__enlace" href="#navegacion-oscuro-t"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Calendario</a></li>
+          <li class="navegacion__elemento"><a class="navegacion__enlace" href="#navegacion-oscuro-t"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Chat</a></li>
+          <li class="navegacion__elemento"><a class="navegacion__enlace" href="#navegacion-oscuro-t"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Grupo</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <section class="stack" aria-labelledby="calendario-oscuro-t">
+      <h3 id="calendario-oscuro-t">Calendario</h3>
+      <ul class="cluster" role="list">
+        <li class="stack"><p class="nota">Semana del 13 al 19</p><section class="calendario" aria-label="Semana del 13 al 19"><ol class="calendario__dias-semana" role="list"><li class="calendario__dia-semana"><abbr title="Lunes">L</abbr></li><li class="calendario__dia-semana"><abbr title="Martes">M</abbr></li><li class="calendario__dia-semana"><abbr title="Miércoles">X</abbr></li><li class="calendario__dia-semana"><abbr title="Jueves">J</abbr></li><li class="calendario__dia-semana"><abbr title="Viernes">V</abbr></li><li class="calendario__dia-semana"><abbr title="Sábado">S</abbr></li><li class="calendario__dia-semana"><abbr title="Domingo">D</abbr></li></ol><ol class="calendario__dias" role="list"><li><button class="calendario__celda" type="button">13</button></li><li><button class="calendario__celda" type="button">14</button></li><li><button class="calendario__celda calendario__celda--hoy" type="button" aria-current="date"><small class="calendario__etiqueta">Hoy</small>15</button></li><li><button class="calendario__celda calendario__celda--tareas" type="button" aria-label="16, con tareas">16</button></li><li><button class="calendario__celda" type="button">17</button></li><li><button class="calendario__celda" type="button">18</button></li><li><button class="calendario__celda" type="button">19</button></li></ol></section></li>
+        <li class="stack"><p class="nota">Hoy</p><button class="calendario__celda calendario__celda--hoy" type="button" aria-current="date"><small class="calendario__etiqueta">Hoy</small>15</button></li>
+        <li class="stack"><p class="nota">Seleccionado</p><button class="calendario__celda calendario__celda--seleccionado" type="button">17</button></li>
+        <li class="stack"><p class="nota">Con tareas</p><button class="calendario__celda calendario__celda--tareas" type="button" aria-label="16, con tareas">16</button></li>
+        <li class="stack"><p class="nota">Fuera de mes</p><button class="calendario__celda calendario__celda--fuera" type="button" disabled>20</button></li>
+      </ul>
+    </section>
+
+    <section class="stack" aria-labelledby="aviso-oscuro-t">
+      <h3 id="aviso-oscuro-t">Aviso</h3>
+      <p class="nota">Informativo · role=status</p>
+      <p class="aviso" role="status"><strong>Recuerda.</strong> La limpieza del baño queda para el sábado.</p>
+      <p class="nota">Éxito · role=status</p>
+      <p class="aviso aviso--exito" role="status"><strong>Tarea creada.</strong> «Reponer toallas» se ha añadido a la semana del 13 al 19.</p>
+      <p class="nota">Error · role=alert</p>
+      <p class="aviso aviso--error" role="alert"><strong>No se ha podido guardar.</strong> Comprueba tu conexión e inténtalo de nuevo.</p>
+    </section>
+
+    <section class="stack" aria-labelledby="dialogo-oscuro-t">
+      <h3 id="dialogo-oscuro-t">Diálogo</h3>
+      <p class="nota">Se abre con el botón; Escape o sus botones lo cierran.</p>
+      <p><button class="boton" type="button" id="abrir-dialogo-oscuro">Marcar como hecha</button></p>
+      <dialog class="dialogo" id="dialogo-oscuro" aria-labelledby="dialogo-oscuro-titulo">
+        <h4 id="dialogo-oscuro-titulo">¿Marcar la tarea como hecha?</h4>
+        <p>«Fregar los platos» quedará en el historial de la semana del 13 al 19.</p>
+        <form class="dialogo__acciones" method="dialog">
+          <button class="boton boton--secundario" type="submit">Ahora no</button>
+          <button class="boton" type="submit">Marcar como hecha</button>
+        </form>
+      </dialog>
+    </section>
+  </section>
+
+</main>
+<script>
+  document.getElementById("abrir-dialogo-claro").addEventListener("click", () => document.getElementById("dialogo-claro").showModal());
+  document.getElementById("abrir-dialogo-oscuro").addEventListener("click", () => document.getElementById("dialogo-oscuro").showModal());
+</script>
+</body>
+</html>

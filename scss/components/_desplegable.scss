@@ -1,0 +1,87 @@
+@use "../tools/mixins" as *;
+
+.desplegable {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "etiqueta"
+    "control"
+    "error";
+  gap: var(--space-1);
+
+  &__etiqueta {
+    grid-area: etiqueta;
+    font: var(--font-label);
+    color: var(--color-on-surface);
+  }
+
+  &__control {
+    grid-area: control;
+    min-block-size: var(--size-touch); // 44 px
+    padding: var(--space-2) var(--space-7) var(--space-2) var(--space-3);
+    appearance: none;
+    border: var(--stroke-1) solid var(--color-outline);
+    border-radius: var(--radius-4);
+    background-color: var(--color-surface-container);
+    color: var(--color-on-surface);
+    font: var(--font-body);
+    cursor: pointer;
+
+    &:focus-visible {
+      @include focus-ring;
+      border-color: var(--color-primary);
+    }
+
+    &:disabled {
+      background-color: var(--color-surface-disabled);
+      border-color: var(--color-outline-variant);
+      color: var(--color-on-surface-disabled);
+      cursor: not-allowed;
+    }
+
+    // El aviso solo aparece tras tocar el campo, no al cargar
+    &:user-invalid {
+      border-color: var(--color-error);
+      box-shadow: inset 0 0 0 var(--stroke-1) var(--color-error);
+    }
+  }
+
+  &::after {
+    grid-area: control;
+    align-self: center;
+    justify-self: end;
+    margin-inline-end: var(--space-3);
+    content: "";
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    background-color: var(--color-on-surface-variant);
+    -webkit-mask: url("../img/iconos/chevron-abajo.svg") center / contain no-repeat;
+    mask: url("../img/iconos/chevron-abajo.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  &__error {
+    grid-area: error;
+    display: none;
+    margin: 0;
+    font: var(--font-caption);
+    color: var(--color-error);
+
+    // Icono + texto: nunca solo color (WCAG 1.4.1)
+    &::before {
+      content: "";
+      display: inline-block;
+      inline-size: 1em;
+      block-size: 1em;
+      margin-inline-end: 0.25em;
+      vertical-align: -0.125em;
+      background-color: currentColor;
+      -webkit-mask: url("../img/iconos/circulo-alerta.svg") center / contain no-repeat;
+      mask: url("../img/iconos/circulo-alerta.svg") center / contain no-repeat;
+    }
+  }
+
+  &:has(.desplegable__control:user-invalid) .desplegable__error {
+    display: block;
+  }
+}

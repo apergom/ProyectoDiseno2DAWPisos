@@ -1,0 +1,15 @@
+.muestra {
+  padding: var(--space-5);
+  border: var(--stroke-1) solid var(--color-outline-variant);
+  border-radius: var(--radius-8);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+
+  &--claro {
+    color-scheme: light;
+  }
+
+  &--oscuro {
+    color-scheme: dark;
+  }
+}
