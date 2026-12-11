@@ -10,6 +10,15 @@
     background-color: rgb(0 0 0 / 50%);
   }
 
+  // Apertura sin JavaScript: el enlace apunta a su id y :target lo superpone.
+  &:target {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    display: block;
+    box-shadow: var(--elevation-2);
+  }
+
   &__acciones {
     display: flex;
     flex-wrap: wrap;

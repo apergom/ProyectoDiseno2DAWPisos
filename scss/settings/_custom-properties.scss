@@ -6,6 +6,11 @@
 :root {
   color-scheme: light dark;
 
+  @media (prefers-contrast: more) {
+    --stroke-1: 2px;
+    --stroke-2: 3px;
+  }
+
   /* Tipografía — Inter 400/700 (Google Fonts) */
   --font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-weight-regular: 400;

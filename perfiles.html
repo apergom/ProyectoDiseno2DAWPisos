@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<label class="icono-boton icono-boton--esquina interruptor"><input class="visually-hidden" type="checkbox" id="tema" aria-label="Cambiar entre modo claro y oscuro"><svg class="icono interruptor__luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="icono interruptor__sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></label>
 <header class="cabecera solo-movil">
   <p class="cabecera__titulo">Piso Calle Mayor</p>
 </header>
@@ -23,35 +25,103 @@
     <li class="navegacion__elemento"><a class="navegacion__enlace" href="perfiles.html" aria-current="page"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Grupo</a></li>
   </ul>
 </nav>
-<main class="lienzo stack columna">
+<main id="contenido" class="lienzo stack columna">
   <h1>Ver perfiles</h1>
   <ul class="stack stack--media" role="list">
     <li>
-      <a class="miembro" href="mi-perfil.html">
+      <a class="miembro" href="#perfil-antonio">
         <p class="avatar">AP</p>
         <p>Antonio (tú)<br><small class="nota">@antonio.perez</small></p>
       </a>
     </li>
     <li>
-      <a class="miembro" href="perfil-miembro.html">
+      <a class="miembro" href="#perfil-alex">
         <img class="avatar" src="img/avatars/alex.png" alt="" width="40" height="40" loading="lazy">
         <p>Álex<br><small class="nota">@alex_m</small></p>
       </a>
     </li>
     <li>
-      <a class="miembro" href="perfil-miembro.html">
+      <a class="miembro" href="#perfil-samuel">
         <img class="avatar" src="img/avatars/samuel.png" alt="" width="40" height="40" loading="lazy">
         <p>Samuel<br><small class="nota">@samuel_r</small></p>
       </a>
     </li>
     <li>
-      <a class="miembro" href="perfil-miembro.html">
+      <a class="miembro" href="#perfil-lucia">
         <img class="avatar" src="img/avatars/lucia.png" alt="" width="40" height="40" loading="lazy">
         <p>Lucía<br><small class="nota">@lucia.p</small></p>
       </a>
     </li>
   </ul>
   <p><a class="enlace" href="salir-grupo.html">Salir del grupo</a></p>
+
+  <dialog class="dialogo" id="perfil-antonio" aria-labelledby="perfil-antonio-t">
+    <p class="avatar avatar--grande">AP</p>
+    <h2 id="perfil-antonio-t">Antonio Pérez</h2>
+    <p class="suave">@antonio.perez · estudiante · 28 años</p>
+    <article class="tarjeta tarjeta--columna">
+      <h3 class="etiqueta">Esta semana</h3>
+      <p class="cluster">
+        <progress class="progreso progreso--corta" max="4" value="2" aria-label="Progreso de la semana">2 de 4</progress>
+        <small class="nota">2 de 4 completadas</small>
+      </p>
+    </article>
+    <p class="dialogo__acciones">
+      <a class="boton boton--secundario" href="mi-perfil.html">Ver perfil completo</a>
+      <a class="boton" href="#contenido">Cerrar</a>
+    </p>
+  </dialog>
+
+  <dialog class="dialogo" id="perfil-alex" aria-labelledby="perfil-alex-t">
+    <img class="avatar avatar--grande" src="img/avatars/alex.png" alt="" width="64" height="64" loading="lazy">
+    <h2 id="perfil-alex-t">Álex Martínez</h2>
+    <p class="suave">@alex_m · estudiante · 22 años</p>
+    <article class="tarjeta tarjeta--columna">
+      <h3 class="etiqueta">Esta semana</h3>
+      <p class="cluster">
+        <progress class="progreso progreso--corta" max="4" value="2" aria-label="Progreso de la semana">2 de 4</progress>
+        <small class="nota">2 de 4 completadas</small>
+      </p>
+    </article>
+    <p class="dialogo__acciones">
+      <a class="boton boton--secundario" href="perfil-miembro.html">Ver perfil completo</a>
+      <a class="boton" href="#contenido">Cerrar</a>
+    </p>
+  </dialog>
+
+  <dialog class="dialogo" id="perfil-samuel" aria-labelledby="perfil-samuel-t">
+    <img class="avatar avatar--grande" src="img/avatars/samuel.png" alt="" width="64" height="64" loading="lazy">
+    <h2 id="perfil-samuel-t">Samuel Ruiz</h2>
+    <p class="suave">@samuel_r · estudiante · 21 años</p>
+    <article class="tarjeta tarjeta--columna">
+      <h3 class="etiqueta">Esta semana</h3>
+      <p class="cluster">
+        <progress class="progreso progreso--corta" max="4" value="1" aria-label="Progreso de la semana">1 de 4</progress>
+        <small class="nota">1 de 4 completadas</small>
+      </p>
+    </article>
+    <p class="dialogo__acciones">
+      <a class="boton boton--secundario" href="perfil-miembro.html">Ver perfil completo</a>
+      <a class="boton" href="#contenido">Cerrar</a>
+    </p>
+  </dialog>
+
+  <dialog class="dialogo" id="perfil-lucia" aria-labelledby="perfil-lucia-t">
+    <img class="avatar avatar--grande" src="img/avatars/lucia.png" alt="" width="64" height="64" loading="lazy">
+    <h2 id="perfil-lucia-t">Lucía Padilla</h2>
+    <p class="suave">@lucia.p · estudiante · 21 años</p>
+    <article class="tarjeta tarjeta--columna">
+      <h3 class="etiqueta">Esta semana</h3>
+      <p class="cluster">
+        <progress class="progreso progreso--corta" max="4" value="3" aria-label="Progreso de la semana">3 de 4</progress>
+        <small class="nota">3 de 4 completadas</small>
+      </p>
+    </article>
+    <p class="dialogo__acciones">
+      <a class="boton boton--secundario" href="perfil-miembro.html">Ver perfil completo</a>
+      <a class="boton" href="#contenido">Cerrar</a>
+    </p>
+  </dialog>
 </main>
 </body>
 </html>
