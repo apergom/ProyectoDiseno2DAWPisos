@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inicia sesión en Planificador, el planificador de tareas para pisos compartidos.">
+  <title>Iniciar sesión · Planificador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<main class="acceso">
+  <form class="stack" action="panel.html">
+    <header class="stack stack--apretada">
+      <h1>Iniciar sesión</h1>
+      <p class="suave">Tu cuenta de Planificador</p>
+    </header>
+    <figure class="campo">
+      <label class="campo__etiqueta" for="usuario">Nombre de usuario</label>
+      <input class="campo__control" type="text" id="usuario" value="antonio.perez" required aria-describedby="usuario-msg">
+      <p class="campo__error" id="usuario-msg">Escribe tu nombre de usuario.</p>
+    </figure>
+    <figure class="campo">
+      <label class="campo__etiqueta" for="clave">Contraseña</label>
+      <input class="campo__control" type="password" id="clave" value="planificador" required aria-describedby="clave-msg">
+      <p class="campo__error" id="clave-msg">Escribe tu contraseña.</p>
+    </figure>
+    <button class="boton boton--ancho" type="submit">Entrar</button>
+    <a class="enlace" href="crear-cuenta.html">Crear una cuenta nueva</a>
+  </form>
+</main>
+</body>
+</html>

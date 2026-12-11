@@ -6,4 +6,16 @@
   &--amplia {
     gap: var(--space-6);
   }
+
+  &--apretada {
+    --stack-gap: var(--space-1);
+  }
+
+  &--corta {
+    --stack-gap: var(--space-2);
+  }
+
+  &--media {
+    --stack-gap: var(--space-3);
+  }
 }

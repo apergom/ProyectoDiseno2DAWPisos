@@ -1,5 +1,29 @@
+@use "../tools/mixins" as *;
+@use "../settings/breakpoints" as *;
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(var(--grid-min, 16rem), 1fr));
   gap: var(--grid-gap, var(--space-4));
+
+  // Fecha y hora: dos columnas en móvil, dos en el formulario de escritorio
+  &--pareja {
+    --grid-min: 9rem;
+
+    @include from($bp-lg) {
+      --grid-min: 15rem;
+    }
+  }
+
+  // Tarjetas de tarea: una columna en móvil y dos en escritorio, donde
+  // superan 24 rem y la container query pone la meta a la derecha.
+  &--tareas {
+    --grid-min: 24rem;
+  }
+
+  &--lateral {
+    @include from($bp-lg) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 20.5rem);
+    }
+  }
 }

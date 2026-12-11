@@ -1,4 +1,5 @@
 @use "../tools/mixins" as *;
+@use "../settings/breakpoints" as *;
 
 .boton {
   --boton-bg: var(--color-primary);
@@ -82,6 +83,14 @@
 
   &--ancho {
     inline-size: 100%;
+  }
+
+  &--adaptable {
+    inline-size: 100%;
+
+    @include from($bp-lg) {
+      inline-size: fit-content;
+    }
   }
 
   &--inline {
