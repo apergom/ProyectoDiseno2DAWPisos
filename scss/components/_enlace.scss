@@ -1,13 +1,16 @@
 @use "../tools/mixins" as *;
 
 .enlace {
+  font: var(--font-caption);
   color: var(--color-primary);
   text-decoration: none;
   text-underline-offset: 0.2em;
 
-  &:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
+  @media (hover: hover) {
+    &:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
   }
 
   &:focus-visible {

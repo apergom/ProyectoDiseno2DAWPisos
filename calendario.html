@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <meta name="description" content="Calendario semanal del piso Calle Mayor con las tareas de cada día.">
   <title>Calendario · Planificador</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +16,7 @@
   <p class="cabecera__titulo">Piso Calle Mayor</p>
 </header>
 <nav class="navegacion navegacion--fija" aria-label="Principal">
-  <ul class="navegacion__lista">
+  <ul class="navegacion__lista" role="list">
     <li class="navegacion__elemento"><a class="navegacion__enlace" href="panel.html"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>Tareas</a></li>
     <li class="navegacion__elemento"><a class="navegacion__enlace" href="calendario.html" aria-current="page"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Calendario</a></li>
     <li class="navegacion__elemento"><a class="navegacion__enlace" href="#"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Chat</a></li>
@@ -25,13 +26,13 @@
 <main class="lienzo stack">
   <header class="cluster cluster--separada">
     <h1>Semana del 13 al 19</h1>
-    <ul class="cluster">
+    <ul class="cluster" role="list">
       <li><button class="icono-boton" type="button" aria-label="Semana anterior"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button></li>
       <li><button class="icono-boton" type="button" aria-label="Semana siguiente"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></li>
     </ul>
   </header>
   <section class="calendario" aria-label="Semana del 13 al 19">
-    <ol class="calendario__dias-semana">
+    <ol class="calendario__dias-semana" role="list">
       <li class="calendario__dia-semana"><abbr title="Lunes">L</abbr></li>
       <li class="calendario__dia-semana"><abbr title="Martes">M</abbr></li>
       <li class="calendario__dia-semana"><abbr title="Miércoles">X</abbr></li>
@@ -40,7 +41,7 @@
       <li class="calendario__dia-semana"><abbr title="Sábado">S</abbr></li>
       <li class="calendario__dia-semana"><abbr title="Domingo">D</abbr></li>
     </ol>
-    <ol class="calendario__dias">
+    <ol class="calendario__dias" role="list">
       <li><button class="calendario__celda" type="button">13</button></li>
       <li><button class="calendario__celda" type="button">14</button></li>
       <li><button class="calendario__celda calendario__celda--hoy" type="button" aria-current="date"><small class="calendario__etiqueta">Hoy</small>15</button></li>
@@ -51,10 +52,10 @@
     </ol>
   </section>
   <h2>Tareas del día</h2>
-  <ul class="grid grid--tareas">
+  <ul class="grid grid--tareas" role="list">
     <li>
       <article class="tarjeta">
-        <input class="casilla" type="checkbox" aria-labelledby="c-t1">
+        <label class="casilla-marco"><input class="casilla" type="checkbox" aria-labelledby="c-t1"></label>
         <header class="tarjeta__cuerpo">
           <h2 class="tarjeta__titulo" id="c-t1">Fregar los platos</h2>
           <p class="tarjeta__meta">Carlos M. · Hoy 18:00</p>
@@ -64,7 +65,7 @@
     </li>
     <li>
       <article class="tarjeta tarjeta--hecha">
-        <input class="casilla" type="checkbox" checked aria-labelledby="c-t2">
+        <label class="casilla-marco"><input class="casilla" type="checkbox" checked aria-labelledby="c-t2"></label>
         <header class="tarjeta__cuerpo">
           <h2 class="tarjeta__titulo" id="c-t2">Comprar detergente</h2>
           <p class="tarjeta__meta">Lucía R. · Hoy 22:00</p>
@@ -74,7 +75,7 @@
     </li>
     <li>
       <article class="tarjeta tarjeta--hecha">
-        <input class="casilla" type="checkbox" checked aria-labelledby="c-t3">
+        <label class="casilla-marco"><input class="casilla" type="checkbox" checked aria-labelledby="c-t3"></label>
         <header class="tarjeta__cuerpo">
           <h2 class="tarjeta__titulo" id="c-t3">Bajar los envases al contenedor</h2>
           <p class="tarjeta__meta">Alejandro G. · Esta tarde</p>

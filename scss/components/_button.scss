@@ -31,9 +31,11 @@
       scale var(--duration-fast) ease;
   }
 
-  &:hover {
-    background-color: var(--boton-hover);
-    border-color: var(--boton-hover);
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--boton-hover);
+      border-color: var(--boton-hover);
+    }
   }
 
   &:focus-visible {

@@ -29,8 +29,10 @@
     font: var(--font-caption);
     text-decoration: none;
 
-    &:hover {
-      color: var(--color-on-surface);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-on-surface);
+      }
     }
 
     &:focus-visible {
@@ -75,8 +77,10 @@
         border-radius: var(--radius-8);
         font: var(--font-label);
 
-        &:hover {
-          background-color: var(--color-surface-disabled);
+        @media (hover: hover) {
+          &:hover {
+            background-color: var(--color-surface-disabled);
+          }
         }
 
         &[aria-current="page"] {
