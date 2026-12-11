@@ -1,0 +1,31 @@
+@use "../tools/mixins" as *;
+
+// Interruptor de tema: la casilla oculta dentro de la etiqueta decide el modo
+// con :has(), sin JavaScript. El estado no se conserva entre pantallas.
+html:has(#tema) {
+  color-scheme: light;
+}
+
+html:has(#tema:checked) {
+  color-scheme: dark;
+}
+
+.interruptor {
+  cursor: pointer;
+
+  &:has(:focus-visible) {
+    @include focus-ring;
+  }
+
+  &__sol {
+    display: none;
+  }
+}
+
+html:has(#tema:checked) .interruptor__luna {
+  display: none;
+}
+
+html:has(#tema:checked) .interruptor__sol {
+  display: block;
+}

@@ -52,4 +52,12 @@
     --icono-boton-fg: var(--color-on-primary);
     --icono-boton-hover: var(--color-primary-hover);
   }
+
+  &--esquina {
+    position: fixed;
+    inset-block-start: var(--space-2);
+    inset-inline-end: var(--space-2);
+    z-index: 11;
+    background-color: var(--color-surface-container);
+  }
 }

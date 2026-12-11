@@ -58,6 +58,12 @@
     }
   }
 
+  &:has(.casilla:checked) {
+    .tarjeta__titulo {
+      text-decoration: line-through;
+    }
+  }
+
   &--columna {
     flex-direction: column;
     align-items: stretch;

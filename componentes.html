@@ -12,7 +12,9 @@
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-<main class="container stack stack--amplia">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<label class="icono-boton icono-boton--esquina interruptor"><input class="visually-hidden" type="checkbox" id="tema" aria-label="Cambiar entre modo claro y oscuro"><svg class="icono interruptor__luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="icono interruptor__sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></label>
+<main id="contenido" class="container stack stack--amplia">
   <header class="stack">
     <h1>Componentes</h1>
     <p>Todas las piezas del sistema, con sus variantes y estados, en los dos modos. Pasa el ratón o recorre la página con el tabulador para ver hover y foco; en los campos, escribe algo y bórralo para ver el error.</p>
@@ -66,10 +68,10 @@
     <section class="stack" aria-labelledby="casilla-claro-t">
       <h3 id="casilla-claro-t">Casilla</h3>
       <ul class="grid" role="list">
-        <li class="stack"><label class="nota"><label class="casilla-marco"><input class="casilla" type="checkbox"></label>Sin marcar</label></li>
-        <li class="stack"><label class="nota"><label class="casilla-marco"><input class="casilla" type="checkbox" checked></label>Marcada</label></li>
-        <li class="stack"><label class="nota"><label class="casilla-marco"><input class="casilla" type="checkbox"></label>Foco (tabulador)</label></li>
-        <li class="stack"><label class="nota"><label class="casilla-marco"><input class="casilla" type="checkbox" disabled></label>Desactivada</label></li>
+        <li class="stack"><label class="nota"><input class="casilla" type="checkbox">Sin marcar</label></li>
+        <li class="stack"><label class="nota"><input class="casilla" type="checkbox" checked>Marcada</label></li>
+        <li class="stack"><label class="nota"><input class="casilla" type="checkbox">Foco (tabulador)</label></li>
+        <li class="stack"><label class="nota"><input class="casilla" type="checkbox" disabled>Desactivada</label></li>
         <li class="stack"><p class="nota">Con etiqueta</p><figure class="campo campo--casilla"><label class="casilla-marco"><input class="casilla" type="checkbox" id="check-claro"></label><label class="campo__etiqueta" for="check-claro">Añadir a la semana</label></figure></li>
       </ul>
     </section>
@@ -187,15 +189,15 @@
 
     <section class="stack" aria-labelledby="dialogo-claro-t">
       <h3 id="dialogo-claro-t">Diálogo</h3>
-      <p class="nota">Se abre con el botón; Escape o sus botones lo cierran.</p>
-      <p><button class="boton" type="button" id="abrir-dialogo-claro">Marcar como hecha</button></p>
+      <p class="nota">Se abre con el enlace y se cierra con sus acciones o «Cerrar».</p>
+      <p><a class="boton" href="#dialogo-claro">Marcar como hecha</a></p>
       <dialog class="dialogo" id="dialogo-claro" aria-labelledby="dialogo-claro-titulo">
         <h4 id="dialogo-claro-titulo">¿Marcar la tarea como hecha?</h4>
         <p>«Fregar los platos» quedará en el historial de la semana del 13 al 19.</p>
-        <form class="dialogo__acciones" method="dialog">
-          <button class="boton boton--secundario" type="submit">Ahora no</button>
-          <button class="boton" type="submit">Marcar como hecha</button>
-        </form>
+        <p class="dialogo__acciones">
+          <a class="boton boton--secundario" href="#contenido">Ahora no</a>
+          <a class="boton" href="#contenido">Marcar como hecha</a>
+        </p>
       </dialog>
     </section>
   </section>
@@ -248,10 +250,10 @@
     <section class="stack" aria-labelledby="casilla-oscuro-t">
       <h3 id="casilla-oscuro-t">Casilla</h3>
       <ul class="grid" role="list">
-        <li class="stack"><label class="nota"><label class="casilla-marco"><input class="casilla" type="checkbox"></label>Sin marcar</label></li>
-        <li class="stack"><label class="nota"><label class="casilla-marco"><input class="casilla" type="checkbox" checked></label>Marcada</label></li>
-        <li class="stack"><label class="nota"><label class="casilla-marco"><input class="casilla" type="checkbox"></label>Foco (tabulador)</label></li>
-        <li class="stack"><label class="nota"><label class="casilla-marco"><input class="casilla" type="checkbox" disabled></label>Desactivada</label></li>
+        <li class="stack"><label class="nota"><input class="casilla" type="checkbox">Sin marcar</label></li>
+        <li class="stack"><label class="nota"><input class="casilla" type="checkbox" checked>Marcada</label></li>
+        <li class="stack"><label class="nota"><input class="casilla" type="checkbox">Foco (tabulador)</label></li>
+        <li class="stack"><label class="nota"><input class="casilla" type="checkbox" disabled>Desactivada</label></li>
         <li class="stack"><p class="nota">Con etiqueta</p><figure class="campo campo--casilla"><label class="casilla-marco"><input class="casilla" type="checkbox" id="check-oscuro"></label><label class="campo__etiqueta" for="check-oscuro">Añadir a la semana</label></figure></li>
       </ul>
     </section>
@@ -369,23 +371,19 @@
 
     <section class="stack" aria-labelledby="dialogo-oscuro-t">
       <h3 id="dialogo-oscuro-t">Diálogo</h3>
-      <p class="nota">Se abre con el botón; Escape o sus botones lo cierran.</p>
-      <p><button class="boton" type="button" id="abrir-dialogo-oscuro">Marcar como hecha</button></p>
+      <p class="nota">Se abre con el enlace y se cierra con sus acciones o «Cerrar».</p>
+      <p><a class="boton" href="#dialogo-oscuro">Marcar como hecha</a></p>
       <dialog class="dialogo" id="dialogo-oscuro" aria-labelledby="dialogo-oscuro-titulo">
         <h4 id="dialogo-oscuro-titulo">¿Marcar la tarea como hecha?</h4>
         <p>«Fregar los platos» quedará en el historial de la semana del 13 al 19.</p>
-        <form class="dialogo__acciones" method="dialog">
-          <button class="boton boton--secundario" type="submit">Ahora no</button>
-          <button class="boton" type="submit">Marcar como hecha</button>
-        </form>
+        <p class="dialogo__acciones">
+          <a class="boton boton--secundario" href="#contenido">Ahora no</a>
+          <a class="boton" href="#contenido">Marcar como hecha</a>
+        </p>
       </dialog>
     </section>
   </section>
 
 </main>
-<script>
-  document.getElementById("abrir-dialogo-claro").addEventListener("click", () => document.getElementById("dialogo-claro").showModal());
-  document.getElementById("abrir-dialogo-oscuro").addEventListener("click", () => document.getElementById("dialogo-oscuro").showModal());
-</script>
 </body>
 </html>

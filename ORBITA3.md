@@ -28,9 +28,10 @@ Además de las diez pantallas del happy path de Figma y `elegir-hora` (para la f
 - **Salir del grupo**: `salir-grupo.html` confirma la salida con un aviso de que no se puede deshacer y devuelve a «Invitaciones», donde se acepta otra invitación o se crea un grupo nuevo.
 - **Gestionar una tarea**: el botón «Editar y gestionar tarea» del detalle abre `editar-tarea.html` (formulario precargado con «Guardar cambios») y desde ahí `eliminar-tarea.html`, que confirma la eliminación con aviso antes de volver al panel.
 - **Chat**: `chat.html` completa la cuarta pestaña de la navegación con el hilo de mensajes del piso y su campo de envío.
+- **Experiencia de usuario**: interruptor de modo claro/oscuro en todas las pantallas (una casilla con `:has()`, sin JavaScript), enlace «Saltar al contenido», tachado de la tarea al marcar su casilla y contraste ampliado con `prefers-contrast`.
 - **Navegación completa**: las tarjetas abren el detalle, las filas de «Ver perfiles» abren el perfil de cada persona y cada pantalla vuelve a la anterior.
 
-Las confirmaciones destructivas son pantallas con `<form>` y no diálogos, para que la aplicación siga funcionando sin una línea de JavaScript: el único script del proyecto es el de dos líneas de `componentes.html` que abre los diálogos de la demo con `showModal()`, como en los apuntes.
+Los perfiles se abren como **tarjetas superpuestas** (`<dialog>` con `:target`, el patrón de los apuntes adaptado a la restricción de cero JavaScript) y las confirmaciones destructivas siguen siendo pantallas con `<form>`. La aplicación no tiene una sola línea de JavaScript: el interruptor de tema y la apertura de los perfiles funcionan con CSS puro, y el estado del tema no se conserva entre pantallas, pendiente del módulo de DWEC.
 
 ## Uso de IA y pendientes
 
