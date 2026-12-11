@@ -1,9 +1,10 @@
-// Figma usa el estilo h2 (25/32) en los títulos de pantalla y h3 (20/28) en
-// las secciones; el estilo h1 (32/40) no aparece en los mockups.
-// El título crece de 25 a 28 px entre móvil y escritorio con clamp().
+// Los niveles los decide la estructura y el tamaño, la escala de Figma:
+// los títulos de pantalla usan heading-2 (24/32) y las secciones,
+// heading-3 (20/28). heading-1 (32/40) no aparece en los mockups.
+// El título crece de 24 a 26 px entre móvil y escritorio con clamp().
 h1 {
   font: var(--font-heading-2);
-  font-size: clamp(1.5625rem, 1.4375rem + 0.35vw, 1.75rem);
+  font-size: clamp(1.5rem, 1.4375rem + 0.2vw, 1.625rem);
 }
 
 h2,

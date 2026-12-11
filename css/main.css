@@ -161,8 +161,8 @@
   select {
     font: inherit;
   }
-  ul,
-  ol {
+  ul[role=list],
+  ol[role=list] {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -202,7 +202,7 @@
   }
   h1 {
     font: var(--font-heading-2);
-    font-size: clamp(1.5625rem, 1.4375rem + 0.35vw, 1.75rem);
+    font-size: clamp(1.5rem, 1.4375rem + 0.2vw, 1.625rem);
   }
   h2,
   h3,
@@ -216,8 +216,10 @@
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }
-  a:hover {
-    text-decoration-thickness: 2px;
+  @media (hover: hover) {
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
   }
   a:focus-visible {
     outline: 2px solid var(--color-focus-ring);
@@ -239,6 +241,43 @@
   @media (width >= 64rem) {
     .columna {
       max-inline-size: 40rem;
+    }
+  }
+  .acceso {
+    inline-size: min(100% - 2 * var(--space-4), 27.5rem);
+    margin-inline: auto;
+    padding-block-start: var(--space-8);
+  }
+  @media (width >= 64rem) {
+    .acceso {
+      padding-block-start: calc(var(--space-8) + var(--space-2));
+    }
+  }
+  @media (width >= 64rem) {
+    .acceso--amplia {
+      inline-size: 32.5rem;
+    }
+  }
+  .lateral {
+    display: none;
+  }
+  @media (width >= 64rem) {
+    .lateral {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+  }
+  .lienzo {
+    min-block-size: calc(100dvh - var(--space-8));
+    padding-block: var(--space-5) calc(var(--space-8) + env(safe-area-inset-bottom));
+    padding-inline: var(--space-4);
+  }
+  @media (width >= 64rem) {
+    .lienzo {
+      min-block-size: 100dvh;
+      padding-block: var(--space-7) var(--space-6);
+      padding-inline: calc(var(--size-sidebar) + var(--space-6)) var(--space-6);
     }
   }
   .stack {
@@ -293,21 +332,6 @@
   }
 }
 @layer components {
-  .acceso {
-    inline-size: min(100% - 2 * var(--space-4), 27.5rem);
-    margin-inline: auto;
-    padding-block-start: var(--space-8);
-  }
-  @media (width >= 64rem) {
-    .acceso {
-      padding-block-start: calc(var(--space-8) + var(--space-2));
-    }
-  }
-  @media (width >= 64rem) {
-    .acceso--amplia {
-      inline-size: 32.5rem;
-    }
-  }
   .avatar {
     display: inline-flex;
     align-items: center;
@@ -367,9 +391,11 @@
       transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease, scale var(--duration-fast) ease;
     }
   }
-  .boton:hover {
-    background-color: var(--boton-hover);
-    border-color: var(--boton-hover);
+  @media (hover: hover) {
+    .boton:hover {
+      background-color: var(--boton-hover);
+      border-color: var(--boton-hover);
+    }
   }
   .boton:focus-visible {
     outline: 2px solid var(--color-focus-ring);
@@ -445,8 +471,7 @@
   }
   .cabecera__titulo {
     margin: 0;
-    font: var(--font-body);
-    font-weight: var(--font-weight-bold);
+    font: var(--font-label);
     color: var(--color-on-surface);
   }
   .calendario {
@@ -490,8 +515,10 @@
       transition: background-color var(--duration-fast) ease;
     }
   }
-  .calendario__celda:hover {
-    background-color: var(--color-surface-disabled);
+  @media (hover: hover) {
+    .calendario__celda:hover {
+      background-color: var(--color-surface-disabled);
+    }
   }
   .calendario__celda:focus-visible {
     outline: 2px solid var(--color-focus-ring);
@@ -501,22 +528,28 @@
     background-color: var(--color-primary-container);
     color: var(--color-on-primary-container);
   }
-  .calendario__celda--hoy:hover {
-    background-color: var(--color-primary-container);
+  @media (hover: hover) {
+    .calendario__celda--hoy:hover {
+      background-color: var(--color-primary-container);
+    }
   }
   .calendario__celda--seleccionado {
     background-color: var(--color-primary);
     color: var(--color-on-primary);
   }
-  .calendario__celda--seleccionado:hover {
-    background-color: var(--color-primary);
+  @media (hover: hover) {
+    .calendario__celda--seleccionado:hover {
+      background-color: var(--color-primary);
+    }
   }
   .calendario__celda--fuera {
     color: var(--color-on-surface-disabled);
     cursor: default;
   }
-  .calendario__celda--fuera:hover {
-    background-color: transparent;
+  @media (hover: hover) {
+    .calendario__celda--fuera:hover {
+      background-color: transparent;
+    }
   }
   .calendario__celda--tareas::after {
     content: "";
@@ -528,20 +561,34 @@
   .calendario__etiqueta {
     font: var(--font-caption);
   }
+  .casilla-marco {
+    display: inline-flex;
+    padding: var(--space-3);
+  }
   .casilla {
-    box-sizing: content-box;
     inline-size: 1.5rem;
     block-size: 1.5rem;
-    padding: var(--space-3);
     margin: 0;
-    accent-color: var(--color-primary);
+    appearance: none;
+    border: var(--stroke-2) solid var(--color-outline);
+    border-radius: var(--radius-4);
     cursor: pointer;
+  }
+  .casilla:checked {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9.55 17.6 4 12.05l1.4-1.4 4.15 4.15L18.6 5.8l1.4 1.4z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 80%;
   }
   .casilla:focus-visible {
     outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
   }
   .casilla:disabled {
+    border-color: var(--color-outline-variant);
+    background-color: var(--color-surface-disabled);
     cursor: not-allowed;
   }
   .chip {
@@ -687,13 +734,16 @@
     margin-block-start: var(--space-5);
   }
   .enlace {
+    font: var(--font-caption);
     color: var(--color-primary);
     text-decoration: none;
     text-underline-offset: 0.2em;
   }
-  .enlace:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
+  @media (hover: hover) {
+    .enlace:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
   }
   .enlace:focus-visible {
     outline: 2px solid var(--color-focus-ring);
@@ -817,8 +867,10 @@
       transition: background-color var(--duration-fast) ease, scale var(--duration-fast) ease;
     }
   }
-  .icono-boton:hover {
-    background-color: var(--icono-boton-hover);
+  @media (hover: hover) {
+    .icono-boton:hover {
+      background-color: var(--icono-boton-hover);
+    }
   }
   .icono-boton:focus-visible {
     outline: 2px solid var(--color-focus-ring);
@@ -842,28 +894,6 @@
     inline-size: 1.5rem;
     block-size: 1.5rem;
     flex-shrink: 0;
-  }
-  .lateral {
-    display: none;
-  }
-  @media (width >= 64rem) {
-    .lateral {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-    }
-  }
-  .lienzo {
-    min-block-size: calc(100dvh - var(--space-8));
-    padding-block: var(--space-5) calc(var(--space-8) + env(safe-area-inset-bottom));
-    padding-inline: var(--space-4);
-  }
-  @media (width >= 64rem) {
-    .lienzo {
-      min-block-size: 100dvh;
-      padding-block: var(--space-7) var(--space-6);
-      padding-inline: calc(var(--size-sidebar) + var(--space-6)) var(--space-6);
-    }
   }
   .miembro {
     display: grid;
@@ -901,8 +931,10 @@
     font: var(--font-caption);
     text-decoration: none;
   }
-  .navegacion__enlace:hover {
-    color: var(--color-on-surface);
+  @media (hover: hover) {
+    .navegacion__enlace:hover {
+      color: var(--color-on-surface);
+    }
   }
   .navegacion__enlace:focus-visible {
     outline: 2px solid var(--color-focus-ring);
@@ -941,9 +973,13 @@
       border-radius: var(--radius-8);
       font: var(--font-label);
     }
+  }
+  @media (width >= 64rem) and (hover: hover) {
     .navegacion--fija .navegacion__enlace:hover {
       background-color: var(--color-surface-disabled);
     }
+  }
+  @media (width >= 64rem) {
     .navegacion--fija .navegacion__enlace[aria-current=page] {
       background-color: var(--color-primary-container);
       color: var(--color-on-primary-container);
@@ -994,8 +1030,10 @@
       transition: box-shadow var(--duration-fast) ease;
     }
   }
-  .tarjeta:hover {
-    box-shadow: var(--elevation-1);
+  @media (hover: hover) {
+    .tarjeta:hover {
+      box-shadow: var(--elevation-1);
+    }
   }
   .tarjeta__cuerpo {
     display: flex;
@@ -1036,6 +1074,14 @@
   }
 }
 @layer utilities {
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .muestra {
     padding: var(--space-5);
     border: var(--stroke-1) solid var(--color-outline-variant);

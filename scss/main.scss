@@ -24,6 +24,9 @@
 @layer objects {
   @include meta.load-css("objects/container");
   @include meta.load-css("objects/columna");
+  @include meta.load-css("objects/acceso");
+  @include meta.load-css("objects/lateral");
+  @include meta.load-css("objects/lienzo");
   @include meta.load-css("objects/stack");
   @include meta.load-css("objects/cluster");
   @include meta.load-css("objects/grid");
@@ -34,6 +37,7 @@
 }
 
 @layer utilities {
+  @include meta.load-css("utilities/visually-hidden");
   @include meta.load-css("utilities/muestra");
   @include meta.load-css("utilities/nota");
   @include meta.load-css("utilities/texto");
