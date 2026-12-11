@@ -16,17 +16,17 @@
     --font-weight-regular: 400;
     --font-weight-bold: 700;
     --font-size-heading-1: 2rem;
-    --line-height-heading-1: 2.5rem;
+    --line-height-heading-1: 1.25;
     --font-size-heading-2: 1.5rem;
     --line-height-heading-2: 2rem;
     --font-size-heading-3: 1.25rem;
-    --line-height-heading-3: 1.75rem;
+    --line-height-heading-3: 1.4;
     --font-size-body: 1rem;
-    --line-height-body: 1.5rem;
+    --line-height-body: 1.5;
     --font-size-label: 0.875rem;
-    --line-height-label: 1.25rem;
+    --line-height-label: 1.4286;
     --font-size-caption: 0.875rem;
-    --line-height-caption: 1.25rem;
+    --line-height-caption: 1.4286;
     /* Atajos font: (peso, tamaño/línea, familia) para font: var(--…) */
     --font-heading-1: var(--font-weight-bold) var(--font-size-heading-1) /
       var(--line-height-heading-1) var(--font-family-base);
