@@ -7,4 +7,12 @@
   border: var(--stroke-1) solid var(--color-outline-variant);
   border-radius: var(--radius-16);
   background-color: var(--color-surface-container);
+  color: var(--color-on-surface);
+  text-decoration: none;
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-surface-disabled);
+    }
+  }
 }
