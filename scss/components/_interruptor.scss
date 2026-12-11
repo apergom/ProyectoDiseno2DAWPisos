@@ -16,16 +16,4 @@ html:has(#tema:checked) {
   &:has(:focus-visible) {
     @include focus-ring;
   }
-
-  &__sol {
-    display: none;
-  }
-}
-
-html:has(#tema:checked) .interruptor__luna {
-  display: none;
-}
-
-html:has(#tema:checked) .interruptor__sol {
-  display: block;
 }
