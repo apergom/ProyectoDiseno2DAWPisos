@@ -6,7 +6,8 @@
   grid-template-columns: repeat(auto-fill, minmax(var(--grid-min, 16rem), 1fr));
   gap: var(--grid-gap, var(--space-4));
 
-  // Fecha y hora: dos columnas en móvil, dos en el formulario de escritorio
+  // Pareja de campos: 9 rem permite dos columnas en 328 px de móvil y
+  // 15 rem las reparte a dos en el formulario de 640 px de escritorio.
   &--pareja {
     --grid-min: 9rem;
 

@@ -34,7 +34,6 @@
 }
 
 @layer utilities {
-  @include meta.load-css("utilities/visually-hidden");
   @include meta.load-css("utilities/muestra");
   @include meta.load-css("utilities/nota");
   @include meta.load-css("utilities/texto");
