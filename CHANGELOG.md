@@ -87,16 +87,3 @@ Registro de cada uso de IA durante el proyecto, según exige el criterio C8 de l
 - **Qué conservó:** toda la información que estaba plasmada en mis apuntes se encuentra en la documentación del proyecto en los diversos .md pedidos por las especificaciones de entrega.
 - **Qué cambió y por qué:** la manera el la que esta expresada esta información y la estructura de la documentación por apartados.
    
-
-
-## 2026-12-11 · Uso de IA en la Órbita 3
-
-**Resumen.** He usado una IA como asistente de ejecución bajo mi dirección: para planificar el trabajo y redactar la documentación, y también como herramienta de maquetación (HTML y Sass) y de corrección del archivo de Figma, siguiendo los apuntes, la rúbrica y los mockups del sistema que diseñé en la Órbita 2. Todas las decisiones de diseño son mías; cada resultado lo he revisado yo (validador W3C, capturas a 360 y 1280 px, cotejo con Figma) y he conservado, cambiado o descartado cada propuesta antes de dar el paso siguiente.
-
-| Pedí a la IA | Devolvió | Conservé | Cambié |
-|---|---|---|---|
-| Plan de cada paso (tokens, componentes, pantallas, funcionalidades del MVP) | Propuestas de orden, alcance y estructura | La dirección general | El alcance y las prioridades (p. ej., restricción de cero JavaScript, pantallas de confirmación en vez de diálogos con lógica) |
-| Redacción de ORBITA3.md, ORBITA2.md y README | Borradores de los textos | La estructura de las plantillas | Casi todos los párrafos, ajustados a mis decisiones y a los apuntes |
-| Maquetación de pantallas y componentes en HTML y Sass | Código con los objetos y componentes del sistema | El código una vez revisado | Múltiples correcciones: casilla, escala tipográfica, alturas de línea, estados de error, colocación de botones y enlaces |
-| Correcciones en Figma (títulos de panel y calendario, variante Disposición de la tarjeta, tachado del estado pendiente, avatares con foto) | Operaciones sobre el archivo | Las aplicadas y verificadas | Las que no cuadraban con los mockups o con el sistema |
-| Verificación (validador W3C, capturas, contraste, modo oscuro) | Informes de resultados | Los resultados correctos | Todo lo que falló, hasta dejarlo validado |
