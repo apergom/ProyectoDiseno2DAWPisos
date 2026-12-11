@@ -1,5 +1,7 @@
 # Planificador
 
+Aplicación publicada: https://apergom.github.io/ProyectoDiseno2DAWPisos/
+
 Documentación de la Órbita 3: [ORBITA3.md](ORBITA3.md)
 
 # Planificador — organizar las tareas de un piso compartido
