@@ -34,6 +34,18 @@
     color: var(--color-on-surface);
   }
 
+  &__enlace {
+    color: inherit;
+    text-decoration: none;
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+      }
+    }
+  }
+
   &__meta {
     margin: 0;
     font: var(--font-caption);
