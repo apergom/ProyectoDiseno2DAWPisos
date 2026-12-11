@@ -1,3 +1,7 @@
+# Planificador
+
+Documentación de la Órbita 3: [ORBITA3.md](ORBITA3.md)
+
 # Planificador — organizar las tareas de un piso compartido
 
 Proyecto de la **Órbita 1** del módulo de **Diseño de Interfaces Web**: *Diseñar para que funcione*.

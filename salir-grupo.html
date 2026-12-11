@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Confirma tu salida del grupo del piso Calle Mayor.">
+  <title>Salir del grupo · Planificador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<header class="cabecera solo-movil">
+  <a class="icono-boton" href="perfiles.html" aria-label="Volver"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></a>
+  <p class="cabecera__titulo">Piso Calle Mayor</p>
+</header>
+<nav class="navegacion navegacion--fija" aria-label="Principal">
+  <ul class="navegacion__lista" role="list">
+    <li class="navegacion__elemento"><a class="navegacion__enlace" href="panel.html"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>Tareas</a></li>
+    <li class="navegacion__elemento"><a class="navegacion__enlace" href="calendario.html"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Calendario</a></li>
+    <li class="navegacion__elemento"><a class="navegacion__enlace" href="chat.html"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Chat</a></li>
+    <li class="navegacion__elemento"><a class="navegacion__enlace" href="perfiles.html" aria-current="page"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Grupo</a></li>
+  </ul>
+</nav>
+<main class="lienzo stack columna">
+  <a class="icono-boton solo-escritorio" href="perfiles.html" aria-label="Volver"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></a>
+  <header class="stack stack--apretada">
+    <h1>Salir del grupo</h1>
+    <p class="suave">Piso Calle Mayor</p>
+  </header>
+  <p class="aviso aviso--error" role="alert"><strong>Esta acción no se puede deshacer.</strong> Perderás las tareas, el calendario y el chat del piso.</p>
+  <form class="stack" action="invitaciones.html">
+    <button class="boton boton--adaptable" type="submit">Salir del grupo</button>
+    <a class="enlace" href="perfiles.html">Cancelar</a>
+  </form>
+</main>
+</body>
+</html>

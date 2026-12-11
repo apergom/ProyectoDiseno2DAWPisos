@@ -1047,6 +1047,16 @@
     font: var(--font-heading-3);
     color: var(--color-on-surface);
   }
+  .tarjeta__enlace {
+    color: inherit;
+    text-decoration: none;
+  }
+  @media (hover: hover) {
+    .tarjeta__enlace:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+  }
   .tarjeta__meta {
     margin: 0;
     font: var(--font-caption);
