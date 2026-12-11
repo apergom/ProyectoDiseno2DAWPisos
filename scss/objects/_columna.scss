@@ -1,0 +1,12 @@
+@use "../tools/mixins" as *;
+@use "../settings/breakpoints" as *;
+
+// content-box para que el máximo se mida sobre el contenido y el padding
+// del lienzo no lo recorte.
+.columna {
+  box-sizing: content-box;
+
+  @include from($bp-lg) {
+    max-inline-size: 40rem;
+  }
+}

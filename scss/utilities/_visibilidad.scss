@@ -1,0 +1,16 @@
+@use "../tools/mixins" as *;
+@use "../settings/breakpoints" as *;
+
+.solo-movil {
+  @include from($bp-lg) {
+    display: none;
+  }
+}
+
+.solo-escritorio {
+  display: none;
+
+  @include from($bp-lg) {
+    display: inline-flex;
+  }
+}

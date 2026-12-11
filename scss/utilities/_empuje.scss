@@ -1,0 +1,8 @@
+.empuje {
+  margin-inline-start: auto;
+
+  &--abajo {
+    margin-block-start: auto;
+    margin-inline-start: 0;
+  }
+}

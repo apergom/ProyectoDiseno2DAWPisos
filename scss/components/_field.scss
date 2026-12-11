@@ -18,6 +18,7 @@
     background-color: var(--color-surface-container);
     color: var(--color-on-surface);
     font: var(--font-body);
+    resize: vertical;
 
     &::placeholder {
       color: var(--color-on-surface-variant);
@@ -76,5 +77,9 @@
     flex-direction: row;
     align-items: flex-start;
     gap: var(--space-3);
+  }
+
+  &--crecer {
+    flex: 1;
   }
 }

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Crea el grupo de tu piso e invita a sus personas en Planificador.">
+  <title>Crear grupo · Planificador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<main class="acceso acceso--amplia">
+  <form class="stack" action="panel.html">
+    <header class="stack stack--apretada">
+      <h1>Crear grupo</h1>
+      <p class="suave">El nombre de tu piso</p>
+    </header>
+    <figure class="campo">
+      <label class="campo__etiqueta" for="piso">Nombre del piso</label>
+      <input class="campo__control" type="text" id="piso" value="Piso de la Playa" required aria-describedby="piso-msg">
+      <p class="campo__error" id="piso-msg">Escribe el nombre del piso.</p>
+    </figure>
+    <section class="cluster cluster--inicio" aria-label="Invitar a una persona">
+      <figure class="campo campo--crecer">
+        <label class="campo__etiqueta" for="invitar">Invitar por nombre de usuario</label>
+        <input class="campo__control" type="text" id="invitar" placeholder="Ej. marta_g">
+      </figure>
+      <button class="boton" type="button">Invitar</button>
+    </section>
+    <p class="etiqueta">Pendiente de aceptar:</p>
+    <ul class="stack">
+      <li class="cluster cluster--separada">marta_g<data class="chip chip--pendiente" value="pendiente">Pendiente</data></li>
+      <li class="cluster cluster--separada">diego_t<data class="chip chip--pendiente" value="pendiente">Pendiente</data></li>
+    </ul>
+    <button class="boton boton--ancho" type="submit">Crear grupo y entrar</button>
+    <a class="enlace" href="invitaciones.html">← Volver a Invitaciones</a>
+  </form>
+</main>
+</body>
+</html>

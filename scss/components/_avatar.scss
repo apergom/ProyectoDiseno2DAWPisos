@@ -9,4 +9,9 @@
   color: var(--color-on-primary-container);
   font: var(--font-label);
   overflow: hidden;
+
+  &--grande {
+    inline-size: 4rem;
+    block-size: 4rem;
+  }
 }

@@ -1,0 +1,12 @@
+@use "../tools/mixins" as *;
+@use "../settings/breakpoints" as *;
+
+.lateral {
+  display: none;
+
+  @include from($bp-lg) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}

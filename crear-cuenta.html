@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Crea tu cuenta de Planificador para organizar las tareas de tu piso.">
+  <title>Crear cuenta · Planificador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<main class="acceso">
+  <form class="stack" action="invitaciones.html">
+    <header class="stack stack--apretada">
+      <h1>Crear cuenta</h1>
+      <p class="suave">Crea tu cuenta para tu piso</p>
+    </header>
+    <figure class="campo">
+      <label class="campo__etiqueta" for="nombre">Nombre</label>
+      <input class="campo__control" type="text" id="nombre" value="Carla Méndez" required aria-describedby="nombre-msg">
+      <p class="campo__error" id="nombre-msg">Escribe tu nombre.</p>
+    </figure>
+    <figure class="campo">
+      <label class="campo__etiqueta" for="alias">Nombre de usuario</label>
+      <input class="campo__control" type="text" id="alias" value="carla_m" required aria-describedby="alias-msg">
+      <p class="campo__error" id="alias-msg">Elige un nombre de usuario.</p>
+    </figure>
+    <figure class="campo">
+      <label class="campo__etiqueta" for="clave">Contraseña</label>
+      <input class="campo__control" type="password" id="clave" value="planificador" required aria-describedby="clave-msg">
+      <p class="campo__error" id="clave-msg">La contraseña debe tener al menos 8 caracteres.</p>
+    </figure>
+    <button class="boton boton--ancho" type="submit">Crear cuenta</button>
+    <a class="enlace" href="index.html">¿Ya tienes cuenta? Iniciar sesión</a>
+  </form>
+</main>
+</body>
+</html>

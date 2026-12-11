@@ -1,0 +1,14 @@
+@use "../tools/mixins" as *;
+@use "../settings/breakpoints" as *;
+
+.lienzo {
+  min-block-size: calc(100dvh - var(--space-8));
+  padding-block: var(--space-5) calc(var(--space-8) + env(safe-area-inset-bottom));
+  padding-inline: var(--space-4);
+
+  @include from($bp-lg) {
+    min-block-size: 100dvh;
+    padding-block: var(--space-7) var(--space-6);
+    padding-inline: calc(var(--size-sidebar) + var(--space-6)) var(--space-6);
+  }
+}

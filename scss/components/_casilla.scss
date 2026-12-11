@@ -1,8 +1,10 @@
 @use "../tools/mixins" as *;
 
 .casilla {
+  box-sizing: content-box;
   inline-size: 1.5rem;
   block-size: 1.5rem;
+  padding: var(--space-3);
   margin: 0;
   accent-color: var(--color-primary);
   cursor: pointer;

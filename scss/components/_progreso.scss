@@ -22,6 +22,10 @@
     border-radius: var(--radius-full);
   }
 
+  &--corta {
+    inline-size: 11.5rem;
+  }
+
   &--completa {
     &::-webkit-progress-value {
       background-color: var(--color-success);
