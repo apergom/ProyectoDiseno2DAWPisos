@@ -319,19 +319,19 @@
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(var(--grid-min, 16rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-min, 16rem), 100%), 1fr));
     gap: var(--grid-gap, var(--space-4));
   }
   .grid--pareja {
-    --grid-min: 9rem;
+    --grid-min: min(9rem, 100%);
   }
   @media (width >= 64rem) {
     .grid--pareja {
-      --grid-min: 15rem;
+      --grid-min: min(15rem, 100%);
     }
   }
   .grid--tareas {
-    --grid-min: 24rem;
+    --grid-min: min(24rem, 100%);
   }
   @media (width >= 64rem) {
     .grid--lateral {
@@ -962,6 +962,7 @@
   .navegacion__elemento {
     display: flex;
     flex: 1;
+    min-inline-size: 0;
   }
   .navegacion__enlace {
     display: flex;
@@ -972,6 +973,9 @@
     padding: var(--space-2);
     color: var(--color-on-surface-variant);
     font: var(--font-caption);
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+    hyphens: auto;
     text-decoration: none;
   }
   @media (hover: hover) {

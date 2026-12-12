@@ -16,6 +16,7 @@
   &__elemento {
     display: flex;
     flex: 1;
+    min-inline-size: 0;
   }
 
   &__enlace {
@@ -27,6 +28,9 @@
     padding: var(--space-2);
     color: var(--color-on-surface-variant);
     font: var(--font-caption);
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+    hyphens: auto;
     text-decoration: none;
 
     @media (hover: hover) {
