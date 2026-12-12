@@ -16,7 +16,15 @@
 
 **Componentes.** Los 15 del sistema de Figma, uno por fichero: botón (primario, secundario, ancho, adaptable, inline, carga, desactivado), icono-botón (normal y relleno), casilla, chip (pendiente, curso, hecha), campo (normal, error, desactivado, de casilla), desplegable, fila de opción, progreso (corta y completa), enlace, tarjeta (pendiente, hecha, apilada, en fila), cabecera, navegación (barra inferior y lateral), calendario (hoy, seleccionado, con tareas, fuera de mes), aviso (informativo, éxito, error), diálogo y avatar (normal y grande). Todos con hover, foco, pulsado, desactivado y error donde aplica, y la página `componentes.html` los muestra en modo claro y oscuro.
 
-**Diseño adaptable.** Breakpoints en `rem`: `$bp-sm` 30rem, `$bp-md` 48rem y `$bp-lg` 64rem, donde la barra inferior se convierte en barra lateral (240 px, `size-sidebar`) como en el escritorio de 1280 px de Álex; los anchos intermedios cubren los móviles grandes (360–480 px) y las tabletas. La **container query** es la tarjeta de tarea, que aparece en el listado y en el lateral «Otras tareas» del detalle: por debajo de 24 rem muestra la meta debajo del título y por encima, a su derecha, igual que la variante `En fila` de Figma.
+**Diseño adaptable.** Breakpoints en `rem`, cada uno movido por el ancho de una persona:
+
+| Breakpoint | Ancho | Qué cambia y de quién es ese ancho |
+|---|---|---|
+| `$bp-sm` 30 rem (480 px) | Móvil grande | Pantallas anchas de Lucía y Samuel; el diseño móvil aguanta hasta aquí sin apreturas |
+| `$bp-md` 48 rem (768 px) | Tableta | El punto donde el formulario pasa a dos columnas (fecha y hora) y las tarjetas dejan de estar apretadas |
+| `$bp-lg` 64 rem (1024 px) | Escritorio | Donde cabe la barra lateral de 240 px (`size-sidebar`) sin robar ancho al contenido; la pantalla de escritorio de Álex es de 1280 px y llega holgada |
+
+La **container query** es la tarjeta de tarea, que aparece en el listado y en el lateral «Otras tareas» del detalle: por debajo de 24 rem muestra la meta debajo del título y por encima, a su derecha, igual que la variante `En fila` de Figma.
 
 **Modo oscuro.** Todos los tokens semánticos llevan `light-dark(claro, oscuro)` y la página declara `color-scheme: light dark`; se comprobó el contraste de las parejas de texto en los dos modos y las superficies elevadas (tarjetas, cabecera, navegación) van más claras que el fondo, sin negro puro.
 
