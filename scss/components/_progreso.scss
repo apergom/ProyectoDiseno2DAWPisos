@@ -23,7 +23,7 @@
   }
 
   &--corta {
-    inline-size: 11rem;
+    inline-size: min(11rem, 100%);
   }
 
   &--completa {

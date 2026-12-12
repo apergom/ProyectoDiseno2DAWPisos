@@ -664,6 +664,8 @@
   }
   .desplegable__control {
     grid-area: control;
+    min-inline-size: 0;
+    max-inline-size: 100%;
     min-block-size: var(--size-touch);
     padding: var(--space-2) var(--space-7) var(--space-2) var(--space-3);
     appearance: none;
@@ -778,6 +780,8 @@
   }
   .campo__control {
     min-block-size: var(--size-touch);
+    min-inline-size: 0;
+    max-inline-size: 100%;
     padding: var(--space-2) var(--space-3);
     border: var(--stroke-1) solid var(--color-outline);
     border-radius: var(--radius-4);
@@ -1054,7 +1058,7 @@
     border-radius: var(--radius-full);
   }
   .progreso--corta {
-    inline-size: 11rem;
+    inline-size: min(11rem, 100%);
   }
   .progreso--completa::-webkit-progress-value {
     background-color: var(--color-success);
@@ -1065,6 +1069,7 @@
   .tarjeta {
     container-type: inline-size;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-4);
     padding: var(--space-3) var(--space-4);

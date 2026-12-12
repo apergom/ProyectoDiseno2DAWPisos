@@ -17,6 +17,8 @@
 
   &__control {
     grid-area: control;
+    min-inline-size: 0;
+    max-inline-size: 100%;
     min-block-size: var(--size-touch); // 44 px
     padding: var(--space-2) var(--space-7) var(--space-2) var(--space-3);
     appearance: none;
