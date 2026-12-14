@@ -2,7 +2,7 @@
 
 Aplicación publicada: https://apergom.github.io/ProyectoDiseno2DAWPisos/
 
-Documentación: [BRIEF.md](BRIEF.md) · [ORBITA2.md](ORBITA2.md) · [ORBITA3.md](ORBITA3.md)
+Documentación: [BRIEF.md](BRIEF.md) · [ORBITA2.md](ORBITA2.md) · [ORBITA3.md](ORBITA3.md) · [DECISIONES.md](DECISIONES.md)
 
 Proyecto de la **Órbita 1** del módulo de **Diseño de Interfaces Web**: *Diseñar para que funcione*.
 
@@ -30,31 +30,64 @@ Cada pieza se puede hacer en pocos días y probar por separado.
 | 2 | Listado de tareas generado desde los datos | Hecho (Hito 1) |
 | 3 | Detalle de tarea al pulsar una tarjeta | Hecho (Hito 1) |
 | 4 | Buscar tareas por categoría y por persona | Hecho (Hito 1) |
-| 5 | Alta de tarea con validación de campos | Pendiente |
-| 6 | Marcar tarea como hecha y actualizar el % semanal | Pendiente |
-| 7 | Calendario de la semana (7 días con sus tareas) | Pendiente |
-| 8 | Vista de grupo: lista de miembros y ficha individual | Pendiente |
-| 9 | Inicio de sesión, alta de cuenta e invitaciones | Pendiente |
-| 10 | Guardar los datos en `localStorage` | Pendiente |
-| 11 | Convertir las páginas normales en SPA con router (hash) | Pendiente |
-| 12 | Modo oscuro (mismos tokens en la colección oscura) | Pendiente |
+| 5 | Alta de tarea con validación de campos | Hecho (Hito 4) |
+| 6 | Marcar tarea como hecha y actualizar el % semanal | Hecho (Hito 4) |
+| 7 | Calendario de la semana (7 días con sus tareas) | Hecho (Hito 4) |
+| 8 | Vista de grupo: lista de miembros y ficha individual | Hecho (Hito 4) |
+| 9 | Inicio de sesión, alta de cuenta e invitaciones | Hecho (Hito 4) |
+| 10 | Guardar los datos entre sesiones | Hecho (Hito 4): los datos se guardan en la API (`db.json`) y la sesión en `sessionStorage` |
+| 11 | Convertir las páginas normales en SPA con router (hash) | Hecho (Hito 4) |
+| 12 | Modo oscuro (mismos tokens en la colección oscura) | Hecho (Hito 4) |
 
-## Mapa de pantallas
+## Hito 4 · SPA
 
-Qué vistas tiene la app y qué datos muestra cada una. Todas están enlazadas desde el menú,
-aunque algunas sigan vacías de momento.
+El proyecto ya no es multipágina: hay un único `index.html` (shell con interruptor de tema, cabecera,
+navegación dinámica según la sesión, `<main id="app">` y pie) y un enrutador propio,
+la clase `Enrutador` de `js/enrutador.js`, con rutas por hash (`#/ruta`) para que **F5 y las URLs
+directas funcionen siempre sin dar 404**. Cada pantalla es un módulo de `js/vistas/` que se monta
+dentro de `#app`, con sus guardas de sesión y de modo.
 
-| Vista | Ruta | Datos que muestra |
+Cómo se arranca:
+
+1. `npm install` (solo la primera vez).
+2. Terminal 1: `npm run api` — API falsa de json-server sobre `db.json` en `http://localhost:3000`.
+3. Terminal 2: un servidor estático sobre la raíz, por ejemplo `python -m http.server 5500`, y abrir la SPA.
+
+### Mapa de rutas
+
+| Ruta | Vista | Requiere sesión |
 | --- | --- | --- |
-| Panel de tareas | `index.html` | Lista de tareas de la semana con estado, responsable y hora; barra de progreso «n de m completadas»; buscador por categoría y persona |
-| Detalle de tarea | `detalle.html?id=N` | Ficha completa: título, descripción, categoría, responsable, día, hora y estado |
-| Nueva tarea | `nueva-tarea.html` | Vacía — alta de tarea con validación (Hito 2) |
-| Calendario | `calendario.html` | Vacía — los 7 días de la semana con sus tareas (Hito 3) |
-| Grupo | `grupo.html` | Vacía — miembros del piso y sus perfiles (Hito 3) |
-| Chat | `chat.html` | Vacía — avisos y mensajes del piso (Hito 4) |
-| Landing | `landing.html` | Portada pública: hero, qué hace la app, cómo funciona y llamada a la acción |
+| `#/` | `js/vistas/landing.js` | No |
+| `#/login` | `js/vistas/login.js` | No (con sesión iniciada, redirige) |
+| `#/registro` | `js/vistas/registro.js` | No (editar y borrar cuentas, sí) |
+| `#/panel` | `js/vistas/panel.js` | Sí (+ modo de acceso) |
+| `#/tarea/nueva` | `js/vistas/tarea.js` | Sí (+ modo de acceso) |
+| `#/tarea/:id` | `js/vistas/detalle.js` | Sí (+ modo de acceso) |
+| `#/tarea/:id/editar` | `js/vistas/tarea.js` | Sí (+ modo de acceso) |
+| `#/tarea/:id/eliminar` | `js/vistas/eliminar.js` | Sí (+ modo de acceso) |
+| `#/tarea/:id/hora` | `js/vistas/hora.js` | Sí (+ modo de acceso) |
+| `#/calendario` | `js/vistas/calendario.js` | Sí (+ modo de acceso) |
+| `#/chat` | `js/vistas/chat.js` | Sí (+ modo de acceso) |
+| `#/grupo` | `js/vistas/grupo.js` | Sí |
+| `#/grupo/crear` | `js/vistas/crear-grupo.js` | Sí |
+| `#/grupo/salir` | `js/vistas/salir-grupo.js` | Sí |
+| `#/grupo/invitar` | `js/vistas/invitaciones.js` | Sí |
+| `#/perfil/:id` | `js/vistas/perfil.js` | Sí |
+| `#/mi-perfil` | `js/vistas/mi-perfil.js` | Sí |
+| `#/mi-perfil/editar` | `js/vistas/mi-perfil.js` | Sí |
+| `#/mensajes` | `js/vistas/mensajes.js` | No |
+| `#/contacto` | `js/vistas/contacto.js` | No |
+
+Las 17 páginas HTML del prototipo multipágina se eliminaron al completar la SPA; siguen en el
+historial de git (rama `orbita3`).
 
 ## Estructura del repositorio
 
+- `index.html` — shell único de la SPA.
+- `js/` — lógica de la aplicación: `enrutador.js` (clase `Enrutador`), `almacen.js` (peticiones a la API), `sesion.js`, `validacion.js`, `formulario.js`, `ui.js`, `usuarios.js` y `vistas/` (una vista por pantalla).
+- `db.json` — datos de la API de json-server (`categorias`, `tareas`, `usuarios`, `grupos`, `mensajes`, `chat` e `invitaciones`).
+- `scss/` y `css/` — fuentes Sass del sistema de diseño y su compilación.
 - `BRIEF.md` — brief del proyecto (los cinco elementos del Paso 8).
 - `CHANGELOG.md` — registro de cada uso de IA durante la órbita (criterio C8).
+- `DECISIONES.md` — decisiones del estudio sobre el Hito 4.
+- `.opencode/` — skills del estudio y configuración de OpenCode con el registro en Langfuse.

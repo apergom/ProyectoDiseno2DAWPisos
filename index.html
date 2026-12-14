@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Inicia sesión en Planificador, el planificador de tareas para pisos compartidos.">
-  <title>Iniciar sesión · Planificador</title>
+  <meta name="description" content="Planificador de tareas para pisos compartidos.">
+  <title>Planificador</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
@@ -13,26 +13,18 @@
 </head>
 <body>
 <label class="icono-boton icono-boton--esquina interruptor"><input class="visually-hidden" type="checkbox" id="tema" aria-label="Cambiar entre modo claro y oscuro"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></svg></label>
-<main id="contenido" class="acceso">
-  <form class="stack" action="panel.html">
-    <header class="stack stack--apretada">
-      <h1>Iniciar sesión</h1>
-      <p class="suave">Tu cuenta de Planificador</p>
-    </header>
-    <figure class="campo">
-      <label class="campo__etiqueta" for="usuario">Nombre de usuario</label>
-      <input class="campo__control" type="text" id="usuario" value="antonio.perez" required aria-describedby="usuario-msg">
-      <p class="campo__error" id="usuario-msg">Escribe tu nombre de usuario.</p>
-    </figure>
-    <figure class="campo">
-      <label class="campo__etiqueta" for="clave">Contraseña</label>
-      <input class="campo__control" type="password" id="clave" value="planificador" required aria-describedby="clave-msg">
-      <p class="campo__error" id="clave-msg">Escribe tu contraseña.</p>
-    </figure>
-    <button class="boton boton--ancho" type="submit">Entrar</button>
-    <a class="enlace" href="crear-cuenta.html">Crear una cuenta nueva</a>
-  </form>
+<header class="cabecera solo-movil">
+  <p class="cabecera__titulo">Planificador</p>
+</header>
+<nav class="navegacion navegacion--fija" aria-label="Principal">
+  <ul class="navegacion__lista" role="list" id="navegacion-principal">
+  </ul>
+</nav>
+<main id="app" class="lienzo stack columna">
 </main>
-
+<footer class="lienzo">
+  <p class="nota">Planificador · <a class="enlace" href="#/contacto">Contacto</a> · <a class="enlace" href="#/mensajes">Mensajes</a></p>
+</footer>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
